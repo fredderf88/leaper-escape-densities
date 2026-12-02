@@ -1,0 +1,40 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python caches & temporary outputs
+__pycache__/
+*.py[cod]
+*.png
+
+# Compiled C binaries & vendored external drat-trim source
+certificates/drat-trim
+certificates/drat-trim.c
+drat-trim.c
+*.exe
+
+# Old draft PDFs, draft manuscripts & duplicate PDFs inside papers/
+PRINT_*
+NOTE_EXPLORATOIRE_*
+EXPLORATORY_NOTE_*
+papers/note_exploratoire_fr.*
+papers/exploratory_note_en.*
+papers/manuscript_en.tex
+papers/manuscript_fr.md
+papers/escape_densities_leaper_graphs_en.pdf
+papers/densites_evasion_graphes_sauteurs_fr.pdf
+
+# Legacy pre-autopilot dashboard & unused scratch directories
+ui/
+server.py
+audit_packs/
+core/
+engines/
+data/
+Graph_Domination_Lab/
+run_phase1_calibration.py

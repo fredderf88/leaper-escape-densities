@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\newtheorem{theorem}{Théorème}
+\newtheorem{lemma}{Lemme}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remarque}
+
+\title{\textbf{Densités d'évasion dans les graphes de sauteurs :\\
+Obstructions locales et constructions asymptotiques}}
+
+\author{Matthieu Paoli\\
+\small Lycée Professionnel Jules Antonini, Ajaccio, France}
+
+\date{Décembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Nous étudions la densité asymptotique supérieure maximale $c(p,q)$ de cases occupées $K = \mathbb{Z}^2 \setminus E$ admise par un \emph{ensemble dominant d'évasion} $E \subseteq \mathbb{Z}^2$ dans le graphe de Cayley $\Gamma_{p,q}$ du sauteur $(p,q)$ : tout sommet de $K$ possède au moins un voisin dans $E$, et chaque composante connexe du sous-graphe induit $\Gamma_{p,q}[E]$ est infinie. Par un décompte exact des arêtes d'une forêt orientée, tout graphe de sauteur $8$-régulier satisfait le plafond universel $c(p,q) \le \frac{6}{7}$, en contraste avec la domination libre ($\le \frac{8}{9}$) et la domination parfaite à composantes finies ($\frac{7}{8}$ sur $\Gamma_{1,2}$). Nous établissons cinq résultats. Premièrement, pour le Cavalier $(1,2)$, une obstruction minimale par inclusion $\Omega_{74}$ à $74$ cases à défaut nul fournit un certificat formel d'insatisfiabilité DRAT/RUP vérifié par \texttt{drat-trim}, certifiant $\frac{5}{6} \le c(1,2) \le \frac{443}{518} < \frac{6}{7}$ ; un balayage exhaustif des réseaux périodiques HNF jusqu'au covolume $N \le 39$ (complet) et $N \le 72$ (partiel) ne trouve aucun contre-exemple au-dessus de $\frac{5}{6}$. Deuxièmement, à titre d'échauffement élémentaire, aucun sauteur $(p,q)$ connexe primitif n'admet de feuilletage en droites parallèles à défaut nul atteignant $\frac{6}{7}$, par réduction au théorème de pavage de Newman et obstruction par résidus quadratiques modulo $7$. Troisièmement, une famille explicite de recouvrements périodiques pour $(7t, 7t+1)$ sépare strictement $(147,148)$ au-dessus de la borne du Cavalier dès $t=21$ ($\frac{37466}{43809} > \frac{443}{518}$). Quatrièmement, une construction explicite par relèvement orthogonal et boîte entière dans $\mathbb{Z}^4$ atteint une densité du complément occupé égale à $\frac{6}{7}\bigl(1 - \frac{q}{p^2+q^2}\bigr)^2$, prouvant $\sup_{(p,q)\in\mathcal{P}} c(p,q) = \lim_{p^2+q^2\to\infty} c(p,q) = \frac{6}{7}$. Cinquièmement, nous démontrons inconditionnellement que $c(p,q) < \frac{6}{7}$ pour tout $(p,q) \in \mathcal{P}$ par compacité, double périodicité via différences finies et obstruction cyclotomique de Fourier modulo $7^k$ ; ainsi, le supremum universel $\frac{6}{7}$ est approché lorsque $p^2+q^2 \to \infty$, mais n'est jamais atteint comme maximum par aucun sauteur fini.
+\end{abstract}
+
+\section{Introduction et travaux connexes}
+
+Soient $0 < p < q$ des entiers. Un \emph{sauteur $(p,q)$} se déplace sur $\mathbb{Z}^2$ selon l'ensemble symétrique à $8$ générateurs
+\[
+S_{p,q} = \{(\pm p, \pm q),\ (\pm q, \pm p)\}.
+\]
+Le graphe de Cayley associé $\Gamma_{p,q} = (\mathbb{Z}^2, E_{p,q})$ relie $u, v \in \mathbb{Z}^2$ si et seulement si $v - u \in S_{p,q}$. Lorsque $\gcd(p,q)=1$ et $p+q$ est impair, on dit que $(p,q)$ est \emph{connexe primitif}, et l'on note $\mathcal{P}$ l'ensemble des couples connexes primitifs $(p,q)$ tels que $0 < p < q$.
+
+\begin{definition}[Ensemble dominant d'évasion et densité d'évasion]
+Soit $(p,q) \in \mathcal{P}$. Un sous-ensemble $E \subseteq \mathbb{Z}^2$ est un \emph{ensemble dominant d'évasion} dans $\Gamma_{p,q}$ (avec complément de pièces $K = \mathbb{Z}^2 \setminus E$) si :
+\begin{enumerate}
+\item[(i)] chaque pièce $x \in K$ possède au moins un voisin dans $E$, c'est-à-dire $(x + S_{p,q}) \cap E \neq \emptyset$ ;
+\item[(ii)] chaque composante connexe du sous-graphe induit $\Gamma_{p,q}[E]$ est infinie ($E$ peut être constitué de plusieurs composantes infinies disjointes).
+\end{enumerate}
+La \emph{densité asymptotique d'évasion} de $\Gamma_{p,q}$ est définie par
+\[
+c(p,q) = \sup_{E} \limsup_{N \to \infty} \frac{|K \cap [0,N)^2|}{N^2},
+\]
+où le supremum porte sur tous les ensembles dominants d'évasion $E \subseteq \mathbb{Z}^2$ dans $\Gamma_{p,q}$.
+\end{definition}
+
+Sur les échiquiers finis $n \times n$, des problèmes connexes sur grille finie (tels que placer un nombre maximal de cavaliers de sorte que chacun puisse s'évader hors de l'échiquier ou suivre un chemin libre) figurent dans l'OEIS~\cite{OEIS} sous les suites \texttt{A337722} (Nicholas Tran), \texttt{A375762} (Walter Robinson) et \texttt{A382047} (Eric W.\ Weisstein). La formulation sur grille infinie étudiée ici est distincte de ces problèmes sur échiquiers finis et évite les raccourcis d'évasion au bord.
+
+\paragraph{Hiérarchie des plafonds : $8/9$ vs $7/8$ vs $6/7$.}
+Dans un graphe $8$-régulier, un sommet vide isolé $u \in E$ domine au plus ses $8$ voisins dans $K$, ce qui donne le plafond naïf de domination $8/9 \approx 0{,}888889$ (densité de l'ensemble dominant $\ge 1/9$). Dans le cadre de la \emph{domination parfaite} (où chaque sommet extérieur à l'ensemble dominant y possède un unique voisin, sans exiger de composantes infinies), Todd Fenstermacher, Soumendra Ganguly et Renu Laskar~\cite{FGL2018} établissent une densité minimale de domination égale à $1/8$ sur le graphe du Cavalier $\Gamma_{1,2}$, correspondant à une densité du complément égale à $7/8 = 0{,}875$ réalisée par des paires finies isolées $K_2$ dans $E$. Imposer la condition~(ii) --- que chaque composante de $\Gamma_{p,q}[E]$ soit infinie --- contraint chaque sommet vide à maintenir un degré interne moyen d'au moins $2$ dans une forêt couvrante orientée, ne laissant au plus que $6$ voisins disponibles pour dominer $K$ et abaissant le plafond universel à $\frac{6}{7} \approx 0{,}857143$.
+
+La table~\ref{tab:summary} résume toutes les bornes établies dans cet article, en distinguant strictement les certificats formels DRAT/RUP, les constructions explicites, les preuves algébriques (dont l'inégalité stricte non constructive $c(p,q) < \frac{6}{7}$ du Théorème~\ref{thm:strict}, qui complète l'échauffement en droites parallèles du Théorème~\ref{thm:mod7} et la saturation asymptotique du Corollaire~\ref{cor:limit}) et les vérifications par solveurs sans certificat formel.
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llcc>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Graphe / Famille & Type & Fraction exacte & Décimal & Méthode & Statut épistémique \\
+\midrule
+Cavalier $(1,2)$ & Inférieure & $5/6$ & $0{,}833333$ & $r+2c \equiv 0 \pmod 6$ & construction explicite \\
+Cavalier $(1,2)$ & HNF ($N \le 39$) & $\le 5/6$ & $0{,}833333$ & Balayage CP-SAT + HiGHS & vérification solveur, sans certificat formel \\
+Cavalier $(1,2)$ & Supérieure ($\Omega_{74}$) & $443/518$ & $0{,}855212$ & $\Omega_{74}$ UNSAT + 74 témoins SAT & certificat DRAT/RUP (\texttt{drat-trim}) \\
+Zèbre $(2,3)$ & Inférieure & $16/19$ & $0{,}842105$ & Recouvrement mod $19$ ($D=\{0,4,8\}$) & construction explicite \\
+Sauteur $(147,148)$ & Inférieure ($t=21$) & $37466/43809$ & $0{,}8552124$ & Recouvrement mod $43809$ & construction explicite \\
+Tout $(p,q) \in \mathcal{P}$ & Inférieure & $\frac{6}{7}(1 - \frac{q}{p^2+q^2})^2$ & $\to 6/7$ & Boîte $\mathbb{Z}^4$, couture $q$ & construction explicite \\
+Tout $(p,q) \in \mathcal{P}$ & Plafond supérieur & $6/7$ & $0{,}857143$ & Décompte forêt orientée & preuve algébrique \\
+Tout $(p,q) \in \mathcal{P}$ & Supérieure stricte & $< 6/7$ & $< 0{,}857143$ & Compacité + diff.\ finies + Fourier cyclotomique & preuve algébrique (non constructive) \\
+\bottomrule
+\end{tabular}
+\caption{Synthèse des bornes établies dans cet article et de leur statut de vérification.}
+\label{tab:summary}
+\end{table}
+
+\section{Préliminaires, lemme de défaut sur fenêtre et compacité}
+
+\begin{lemma}[Critère de connexité de $\Gamma_{p,q}$]
+\label{lem:conn}
+Soient $0 < p < q$. Le graphe de Cayley $\Gamma_{p,q}$ est connexe sur $\mathbb{Z}^2$ si et seulement si $\gcd(p,q)=1$ et $p+q$ est impair.
+\end{lemma}
+\begin{proof}
+Si $\gcd(p,q) = d > 1$, tout sommet accessible depuis $(0,0)$ a ses deux coordonnées divisibles par $d$. Si $p+q$ est pair, chaque saut $(dr,dc) \in S_{p,q}$ vérifie $dr+dc \equiv p+q \equiv 0 \pmod 2$, préservant la parité de $r+c$. Réciproquement, supposons $\gcd(p,q)=1$ et $p+q$ impair. On observe que $(p,q)+(p,-q)=(2p,0)$ et $(q,p)+(q,-p)=(2q,0)$. Par l'identité de Bézout, il existe des entiers $u,v$ tels que $up+vq=1$, donnant $u(2p,0)+v(2q,0)=(2,0)$, et symétriquement $(0,2) \in \langle S_{p,q}\rangle$. La réduction de $(p,q)$ modulo $(2,0)$ et $(0,2)$ produit $(1,0)$ (si $p$ est impair) ou $(0,1)$ (si $q$ est impair), et l'addition de $(p,q)$ ou $(q,p)$ modulo $(2,0),(0,2)$ fournit l'autre vecteur de base. Ainsi $\langle S_{p,q}\rangle = \mathbb{Z}^2$.
+\end{proof}
+
+Soit $W \subset \mathbb{Z}^2$ un ensemble intérieur fini de halo $W^+ = W \cup N(W)$, où $N(W) = \{u + s : u \in W,\ s \in S_{p,q}\}$. Considérons les couples $(e, p)$ formés d'indicateurs binaires de sommets $e : W^+ \to \{0,1\}$ (identifiant $E = \{u \in W^+ : e(u)=1\}$) et d'arcs parents orientés $p : \vec{E}(W^+) \to \{0,1\}$ le long de $\Gamma_{p,q}[W^+]$ satisfaisant :
+\begin{enumerate}
+\item $p(u,v) \le e(u)$, $p(u,v) \le e(v)$ et $p(u,v) + p(v,u) \le 1$ pour tous $u,v \in W^+$ adjacents ;
+\item $\mathrm{outdeg}_F(u) := \sum_{v \in N(u)} p(u,v) = e(u)$ pour $u \in W$, et $\mathrm{outdeg}_F(u) \le e(u)$ pour $u \in W^+ \setminus W$ ;
+\item le graphe orienté $F = \{(u,v) : p(u,v)=1\}$ est acyclique.
+\end{enumerate}
+En tout $x \in W$, posons $m(x) = \sum_{v \in N(x)} e(v)$, $\deg_F(x) = \sum_{v \in N(x)}(p(x,v) + p(v,x))$ et $\mathrm{undom}(x) = \mathbf{1}_{e(x)=0 \land m(x)=0}$. Définissons le \emph{défaut local} :
+\[
+\delta_F(x) =
+\begin{cases}
+m(x) - \deg_F(x) & \text{si } e(x) = 1,\\
+m(x) - 1 & \text{si } e(x) = 0 \text{ et } m(x) \ge 1,\\
+6 & \text{si } e(x) = 0 \text{ et } m(x) = 0,
+\end{cases}
+\]
+ou de manière équivalente $\delta_F(x) = m(x) - \deg_F(x) - (1 - e(x)) + 7\,\mathrm{undom}(x)$. Puisque toute arête de $F$ relie des sommets adjacents de $E$, on a $\deg_F(x) \le m(x)$ et donc $\delta_F(x) \ge 0$ pour tout $x \in W$. Notons $\mathrm{LB}_W$ le minimum de $\sum_{x \in W} \delta_F(x)$ sur tous les couples valides $(e, p)$ sur $(W, W^+)$.
+
+\begin{lemma}[Lemme de défaut sur fenêtre]
+\label{lem:window}
+Soient $(p,q) \in \mathcal{P}$ et $W \subset \mathbb{Z}^2$ un ensemble fini quelconque. Pour tout ensemble dominant d'évasion $E \subseteq \mathbb{Z}^2$ de complément $K = \mathbb{Z}^2 \setminus E$, l'orientation $F$ de $E \cap B_N$ vers $E \setminus B_N$ par plus courts chemins dans $\Gamma_{p,q}[E]$ donne $\mathrm{undom}(x) = 0$ partout et l'identité exacte
+\[
+\sum_{x \in B_N} \delta_F(x) = 6|E \cap B_N| - |K \cap B_N| + O(Nq) = 6N^2 - 7|K \cap B_N| + O(Nq),
+\]
+où $B_N = [0,N)^2$. De plus, la restriction de $(E,F)$ à tout translaté $t + W^+ \subseteq B_N$ préserve $\deg_F(x)$ sur $t + W$, donc $\sum_{x \in t+W} \delta_F(x) \ge \mathrm{LB}_W$, ce qui entraîne
+\[
+c(p,q) \le \frac{6}{7} - \frac{\mathrm{LB}_W}{7\,|W|}.
+\]
+En particulier, $c(p,q) \le \frac{6}{7}$ universellement.
+\end{lemma}
+\begin{proof}
+Comme chaque composante de $\Gamma_{p,q}[E]$ est infinie, tout sommet $u \in E \cap B_N$ admet un chemin fini dans $\Gamma_{p,q}[E]$ vers $E \setminus B_N$. Choisir pour chaque $u \in E \cap B_N$ un parent $v \in E$ strictement plus proche de $E \setminus B_N$ (en départageant les égalités de distance par l'ordre lexicographique des coordonnées) définit une orientation acyclique $F$ sur $E \cap B_N$ vérifiant $\mathrm{outdeg}_F(u) = 1$ pour tout $u \in E \cap B_N$ et $\mathrm{outdeg}_F(w) = 0$ pour $w \in E \setminus B_N$. Comme $E$ est dominant, $\mathrm{undom}(x) = 0$ pour tout $x \in \mathbb{Z}^2$.
+
+En comptant les sommets incidents dans $B_N$ à distance au plus $q$ du bord $\partial B_N$ (une bande d'au plus $O(Nq)$ sommets), on obtient :
+\[
+\sum_{x \in B_N} m(x) = 8|E \cap B_N| + O(Nq), \qquad
+\sum_{x \in B_N} \deg_F(x) = 2|E \cap B_N| + O(Nq),
+\]
+car chaque $u \in E \cap B_N$ contribue pour $1$ à $m(v)$ pour chacun de ses $8$ voisins et pour $1$ aux deux extrémités de son unique arc sortant dans $F$ (à $O(1)$ près par arête traversant le bord). En sommant $\delta_F(x) = m(x) - \deg_F(x) - (1-e(x))$ sur $x \in B_N$ et en substituant $|E \cap B_N| = N^2 - |K \cap B_N|$, on obtient l'identité exacte
+\[
+\sum_{x \in B_N} \delta_F(x) = 6|E \cap B_N| - |K \cap B_N| + O(Nq) = 6N^2 - 7|K \cap B_N| + O(Nq).
+\]
+Soit maintenant $t \in \mathbb{Z}^2$ tel que $t + W^+ \subseteq B_N$. Pour tout $x \in t + W$, les $8$ voisins de $x$ appartiennent à $t + W^+$, de sorte que la restriction de $(E, F)$ à $t + W^+$ laisse inchangés $e(x)$, $m(x)$ et $\deg_F(x)$ sur $t + W$, conserve $\mathrm{outdeg}_F(u) = e(u)$ sur $t + W$ et $\mathrm{outdeg}_F(u) \le e(u)$ sur $t + (W^+ \setminus W)$, et demeure acyclique. Par invariance par translation, $\sum_{x \in t+W}\delta_F(x) \ge \mathrm{LB}_W$. En sommant sur les $(N - O(1))^2$ translatés $t + W^+ \subseteq B_N$, on obtient $\sum_{x \in B_N} \delta_F(x) \ge \frac{\mathrm{LB}_W}{|W|} N^2 - O(N)$ (puisque $\delta_F \ge 0$ partout). En combinant avec l'égalité ci-dessus et en divisant par $7N^2$, il vient
+\[
+\frac{|K \cap B_N|}{N^2} \le \frac{6}{7} - \frac{\mathrm{LB}_W}{7\,|W|} + O\!\left(\frac{q}{N}\right),
+\]
+et le passage à $\limsup_{N\to\infty}$ achève la démonstration.
+\end{proof}
+
+\begin{proposition}[Caractérisation par compacité de $c(p,q) = 6/7$]
+\label{prop:compactness}
+Soit $(p,q) \in \mathcal{P}$. Les trois conditions suivantes sont équivalentes :
+\begin{enumerate}
+\item[(a)] $c(p,q) = \frac{6}{7}$ ;
+\item[(b)] $\mathrm{LB}_W = 0$ pour tout sous-ensemble fini $W \subset \mathbb{Z}^2$ ;
+\item[(c)] il existe une configuration globale à défaut nul $(E, F)$ sur $\mathbb{Z}^2$, c'est-à-dire une partie $E \subseteq \mathbb{Z}^2$ munie d'une forêt orientée acyclique $F$ sur $\Gamma_{p,q}[E]$ telle que $\mathrm{outdeg}_F(x) = e(x)$ et $\delta_F(x) = 0$ pour tout $x \in \mathbb{Z}^2$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\textbf{(a) $\Rightarrow$ (b).} C'est la contraposée du Lemme~\ref{lem:window} : si $\mathrm{LB}_W \ge 1$ pour un ensemble fini $W \subset \mathbb{Z}^2$, alors $c(p,q) \le \frac{6}{7} - \frac{\mathrm{LB}_W}{7\,|W|} < \frac{6}{7}$.
+
+\textbf{(b) $\Rightarrow$ (c).} Supposons $\mathrm{LB}_W = 0$ pour tout $W \subset \mathbb{Z}^2$ fini. Soit $\mathcal{X} = \{0,1\}^{\mathbb{Z}^2} \times \{0,1\}^{\vec{E}(\Gamma_{p,q})}$ muni de la topologie produit (compacte par le théorème de Tychonoff, comme produit dénombrable d'espaces discrets finis ; de manière équivalente par le lemme de König). Pour chaque rayon $r \ge 1$, posons $W_r = [-r, r]^2$. Puisque $\mathrm{LB}_{W_r} = 0$, il existe une assignation valide à défaut nul sur $(W_r, W_r^+)$ que l'on prolonge par des zéros hors de $W_r^+$ pour obtenir une configuration $(e^{(r)}, p^{(r)}) \in \mathcal{X}$. Par compacité, une sous-suite $(e^{(r_k)}, p^{(r_k)})$ converge ponctuellement sur tout sous-ensemble fini de sommets et d'arcs vers une limite $(E, F) \in \mathcal{X}$. Comme toute contrainte locale en un sommet $x$ (degré sortant $e(x)$, cohérence des arcs, $\delta_F(x) = 0$) ne dépend que du voisinage fini $N(x)$ et se stabilise pour $r_k > \|x\|_\infty + q$, $(E, F)$ satisfait $\delta_F(x) = 0$ et $\mathrm{outdeg}_F(u) = e(u)$ en tout $x, u \in \mathbb{Z}^2$. De plus, $F$ ne contient aucun cycle orienté fini : tout cycle fini $C \subset \mathbb{Z}^2$ serait inclus dans $W_{r_k}$ pour $k$ assez grand et apparaîtrait donc dans $p^{(r_k)}$, contredisant l'acyclicité sur $W_{r_k}$. En conséquence, suivre l'unique arc sortant depuis tout $u \in E$ engendre un chemin orienté simple infini dans $\Gamma_{p,q}[E]$, de sorte que toute composante connexe de $\Gamma_{p,q}[E]$ est infinie.
+
+\textbf{(c) $\Rightarrow$ (a).} L'application de l'identité de comptage du Lemme~\ref{lem:window} sur $B_N = [0,N)^2$ à la configuration globale $(E,F)$ (pour laquelle $\delta_F \equiv 0$ partout) donne
+\[
+6N^2 - 7|K \cap B_N| + O(Nq) = \sum_{x \in B_N} \delta_F(x) = 0,
+\]
+donc $|K \cap B_N|/N^2 = \frac{6}{7} + O(q/N) \to \frac{6}{7}$ quand $N \to \infty$. Combiné à la majoration universelle $c(p,q) \le \frac{6}{7}$ issue du Lemme~\ref{lem:window}, ceci donne $c(p,q) = \frac{6}{7}$.
+\end{proof}
+
+\section{Théorème 1 : Le Cavalier \texorpdfstring{$(1,2)$}{(1,2)}}
+
+\begin{theorem}[Bornes et certificat formel DRAT pour le Cavalier $(1,2)$]
+\label{thm:knight}
+La densité asymptotique d'évasion du Cavalier $(1,2)$ satisfait
+\[
+\frac{5}{6} \le c(1,2) \le \frac{443}{518} \qquad (0{,}833333\dots \le c(1,2) \le 0{,}855212355\dots),
+\]
+prouvées respectivement par un feuilletage explicite en droites parallèles de densité $5/6$ et par le certificat formel d'insatisfiabilité purement RUP au format DRAT de la région à $74$ cases $\Omega_{74}$, vérifié par \texttt{drat-trim}.
+\end{theorem}
+
+\begin{proof}
+\textbf{Borne inférieure $5/6$.} Définissons $E = \{(r,c) \in \mathbb{Z}^2 : r + 2c \equiv 0 \pmod 6\}$, de densité asymptotique exacte $1/6$, d'où $|K \cap B_N|/N^2 \to 5/6$. L'évaluation de $f(r,c) = r + 2c \pmod 6$ sur les $8$ sauts de $S_{1,2}$ donne :
+\begin{align*}
+\pm(2,-1) &\mapsto \pm(2 - 2) = 0 \pmod 6, &
+\pm(1, 2) &\mapsto \pm(1 + 4) \equiv \pm 5 \equiv \mp 1 \pmod 6,\\
+\pm(2, 1) &\mapsto \pm(2 + 2) \equiv \pm 4 \equiv \mp 2 \pmod 6, &
+\pm(1,-2) &\mapsto \pm(1 - 4) \equiv \pm 3 \equiv 3 \pmod 6.
+\end{align*}
+Les sauts $\pm(2,-1)$ préservent $r + 2c \equiv 0 \pmod 6$ et relient $E$ en chemins infinis parallèles, tandis que les six autres sauts atteignent chaque classe résiduelle non nulle $\{1,2,3,4,5\} \pmod 6$.
+
+\textbf{Borne supérieure $443/518$ et certificat formel DRAT/RUP.} En partant du losange à $81$ cases $\Omega^* = \{(r,c) \in \{0,\dots,10\}^2 : |r-5|+|c-5| \le 6\}$, nous élaguons les $7$ cases $\{(0,5),(2,2),(2,8),(5,5),(8,2),(8,8),(10,5)\}$ pour obtenir le sous-ensemble à $74$ cases $\Omega_{74}$ représenté à la Figure~\ref{fig:omega74}, dont le halo $W^+ = \Omega_{74} \cup N(\Omega_{74})$ compte $|W^+| = 161$ sommets. L'encodeur autonome \texttt{encode\_omega74\_cnf.py} ($100$ lignes) traduit la condition de défaut nul $\delta_F(x) = 0$ sur $\Omega_{74}$ avec ordre topologique strict unaire ($d_{\mathrm{topo}}(v) \ge d_{\mathrm{topo}}(u) + 1$) en une formule DIMACS pure \texttt{certificates/omega74.cnf} comportant $26\,945$ variables et $198\,837$ clauses.
+
+La résolution de \texttt{omega74.cnf} avec CaDiCaL~1.9.5 (invoqué via \texttt{python-sat}~\texttt{1.9.dev25}, classe \texttt{Cadical195}) produit une preuve d'insatisfiabilité \texttt{certificates/\allowbreak omega74.drat} de taille $135\,398$ octets ($2\,171$ lemmes comptabilisés par \texttt{drat-trim}, $0$ lemme RAT dans le cœur --- une preuve purement RUP). L'exécution du vérificateur officiel en C \texttt{drat-trim} (\texttt{drat-trim.c} SHA-256 \texttt{d834b649\allowbreak f437e091\allowbreak 597f5347\allowbreak f259b9f6\allowbreak 81087f89\allowbreak ca0844d0\allowbreak cee250a1\allowbreak a1a0c2ee}) renvoie \texttt{s VERIFIED} en $0{,}371$\,s ; cela est confirmé indépendamment en $1{,}40$\,s (\texttt{s VERIFIED}) par le vérificateur autonome de $73$ lignes en Python standard \texttt{verify\_\allowbreak omega74\_\allowbreak rup.py}. À titre de contre-vérification secondaire, OR-Tools CP-SAT ($0{,}50$\,s) et HiGHS MILP ($4{,}85$\,s via \texttt{math\_opt}, $48{,}11$\,s via \texttt{scipy} ; notons que HiGHS opère en arithmétique flottante avec tolérances) concluent également à \texttt{INFEASIBLE}.
+
+Les $74$ témoins SAT obtenus par \texttt{check\_74\_subpatches.py} (en supprimant tour à tour chaque case $x_0 \in \Omega_{74}$ : tous les $74/74$ sous-patchs à $73$ cases sont \texttt{SAT}, et leurs graphes décodés passent des vérifications directes d'acyclicité par DFS et de la condition $\delta = 0$ en trois cas) établissent la minimalité par inclusion du CNF et fournissent de solides tests de cohérence positive sur l'encodage (sans constituer une preuve formelle de la correction de l'encodage). Ainsi $\mathrm{LB}_{\Omega_{74}} \ge 1$, et le Lemme~\ref{lem:window} fournit
+\[
+c(1,2) \le \frac{6}{7} - \frac{1}{7 \times 74} = \frac{443}{518}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Remarque calculatoire]
+L'ensemble des $1\,277$ sous-réseaux distincts modulo $D_4$ sous forme normale d'Hermite $\Lambda = \mathbb{Z}(a,0)\oplus\mathbb{Z}(b,d)$ ($ad=N$, $0\le b < a$) pour les covolumes $6 \le N \le 72$ ont été testés pour $|E| < \lceil N/6 \rceil$ via CP-SAT (avec coupes paresseuses de tension par BFS interdisant les composantes finies relevées) et contre-vérifications HiGHS. Le balayage est exhaustif sans dépassement de temps pour $N \le 39$ ; pour $40 \le N \le 72$, $109$ des $1\,277$ réseaux distincts modulo $D_4$ ont atteint la limite de temps de $12$\,s, et aucune des instances résolues n'a dépassé la densité $\frac{5}{6}$ (vérification solveur, sans certificat formel).
+\end{remark}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[scale=0.45]
+  \draw[step=1cm,black!35,very thin] (0,0) grid (11,11);
+  \foreach \r/\c in {0/4,0/6,1/3,1/4,1/5,1/6,1/7,2/3,2/4,2/5,2/6,2/7,3/1,3/2,3/3,3/4,3/5,3/6,3/7,3/8,3/9,4/0,4/1,4/2,4/3,4/4,4/5,4/6,4/7,4/8,4/9,4/10,5/0,5/1,5/2,5/3,5/4,5/6,5/7,5/8,5/9,5/10,6/0,6/1,6/2,6/3,6/4,6/5,6/6,6/7,6/8,6/9,6/10,7/1,7/2,7/3,7/4,7/5,7/6,7/7,7/8,7/9,8/3,8/4,8/5,8/6,8/7,9/3,9/4,9/5,9/6,9/7,10/4,10/6}{
+    \fill[black!72] (\c,10-\r) rectangle (\c+1,11-\r);
+    \draw[white,very thin] (\c,10-\r) rectangle (\c+1,11-\r);
+  }
+  \foreach \r/\c in {0/5,2/2,2/8,5/5,8/2,8/8,10/5}{
+    \fill[black!15] (\c,10-\r) rectangle (\c+1,11-\r);
+    \draw[black,thin] (\c,10-\r) -- (\c+1,11-\r) (\c+1,10-\r) -- (\c,11-\r);
+  }
+  \draw[black,thick] (0,0) rectangle (11,11);
+  \foreach \i in {0,...,10}{
+    \node[font=\tiny] at (\i+0.5,-0.45) {\i};
+    \node[font=\tiny] at (-0.45,10.5-\i) {\i};
+  }
+\end{tikzpicture}
+\caption{Grille $11\times 11$ montrant l'obstruction minimale par inclusion $\Omega_{74}$ ($74$ cases gris foncé) et les $7$ cases élaguées de $\Omega^* \setminus \Omega_{74}$ (cases gris clair barrées).}
+\label{fig:omega74}
+\end{figure}
+
+\section{Théorème 2 : Impossibilité modulo 7 des feuilletages en droites parallèles à défaut nul}
+
+Nous excluons d'abord les virages et branchements dans toute configuration globale à défaut nul ; le Théorème~\ref{thm:mod7} ci-dessous sert ensuite d'échauffement élémentaire pour les feuilletages en droites parallèles, dont l'obstruction par résidus quadratiques modulo $7$ sous-tend également l'étape~D de la preuve générale de non-saturation (Théorème~\ref{thm:strict}).
+
+\begin{lemma}[Lemme du parallélogramme]
+\label{lem:parallelogram}
+Soient $(p,q) \in \mathcal{P}$ et $(E, F)$ une configuration globale à défaut nul sur $\Gamma_{p,q}$ ($\delta_F(x) = 0$ et $\mathrm{outdeg}_F(x) = e(x)$ pour tout $x \in \mathbb{Z}^2$, avec $F$ acyclique). Alors aucun sommet $u \in E$ ne possède deux voisins $u + s_1, u + s_2 \in E$ avec $s_1, s_2 \in S_{p,q}$, $s_1 \neq s_2$ et $s_2 \neq -s_1$. En conséquence, toute composante connexe de $\Gamma_{p,q}[E]$ est soit une droite bi-infinie $u_0 + \mathbb{Z}s$, soit une demi-droite $u_0 + \mathbb{N}s$ le long d'un unique vecteur de saut $s \in S_{p,q}$.
+\end{lemma}
+\begin{proof}
+Supposons par l'absurde que $u \in E$ admette deux voisins $v_1 = u + s_1 \in E$ et $v_2 = u + s_2 \in E$ avec $s_1 \neq \pm s_2$. Considérons $w = u + s_1 + s_2$, qui est distinct de $u, v_1, v_2$ et adjacent à la fois à $v_1$ (par $s_2$) et à $v_2$ (par $s_1$). Si $w \in K = \mathbb{Z}^2 \setminus E$, alors $w$ possède au moins deux voisins dans $E$, ce qui donne $\delta_F(w) = m(w) - 1 \ge 1 > 0$, contradiction. Ainsi $w \in E$.
+
+Puisque $\delta_F(x) = m(x) - \deg_F(x) = 0$ pour tout $x \in E$, toute arête de $\Gamma_{p,q}[E]$ appartient à $F$. Les quatre arêtes du $4$-cycle $(u, v_1, w, v_2)$ appartiennent donc à $F$. Comme chaque sommet de $\{u, v_1, w, v_2\}$ vérifie $\mathrm{outdeg}_F = 1$ et que quatre arcs distincts doivent être orientés entre ces quatre sommets, les quatre arcs sortants restent dans le $4$-cycle, formant un $4$-cycle orienté et contredisant l'acyclicité de $F$. Ainsi tout $u \in E$ possède au plus deux voisins dans $E$ (nécessairement $u \pm s$ pour un unique $s \in S_{p,q}$) et au moins un voisin dans $E$ (puisque $\mathrm{outdeg}_F(u) = 1$). Comme toute composante de $\Gamma_{p,q}[E]$ est infinie (en suivant les arcs sortants uniques dans la forêt acyclique $F$) et de degré maximal au plus $2$ sans virage, chaque composante connexe de $\Gamma_{p,q}[E]$ est soit une droite bi-infinie $u_0 + \mathbb{Z}s$, soit une demi-droite $u_0 + \mathbb{N}s$ le long d'un unique vecteur de saut $s \in S_{p,q}$.
+\end{proof}
+
+\begin{theorem}[Obstruction modulo 7 aux feuilletages en droites parallèles à défaut nul]
+\label{thm:mod7}
+Soit $(p,q) \in \mathcal{P}$. Aucun feuilletage en droites parallèles à défaut nul --- c'est-à-dire aucune configuration $E \subseteq \mathbb{Z}^2$ qui soit réunion de droites bi-infinies toutes parallèles à un même vecteur non nul $v \in \mathbb{Z}^2 \setminus \{(0,0)\}$ --- ne peut satisfaire $\delta_F \equiv 0$ partout sur $\mathbb{Z}^2$.
+\end{theorem}
+\begin{proof}
+Comme chaque droite de $E$ induit des composantes infinies dans $\Gamma_{p,q}[E]$, le Lemme~\ref{lem:parallelogram} implique que $v$ est parallèle à un unique saut $s \in S_{p,q}$, de sorte que $E$ est invariant par translation de $\pm s$. (Notons également que pour tout motif linéaire modulo $7$ de la forme $E = \{(r,c) \in \mathbb{Z}^2 : ur + vc \equiv 0 \pmod 7\}$ avec $(u,v) \not\equiv (0,0) \pmod 7$, la périodicité modulo $7$ le long de $s$ exclut les demi-droites puisque $-1 \equiv 6 \pmod 7$, ce qui ramène au même cas de droites parallèles.) Comme le groupe diédral $D_4$ des symétries de $\mathbb{Z}^2$ agit transitivement sur $S_{p,q} = \{(\pm p,\pm q), (\pm q,\pm p)\}$, à une symétrie de $D_4$ près on peut supposer $s = (p,q)$. Puisque $\gcd(p,q)=1$, l'homomorphisme entier $\phi(r,c) = qr - pc$ vérifie $\ker(\phi) = \mathbb{Z}(p,q)$ et envoie surjectivement $\mathbb{Z}^2$ sur $\mathbb{Z}$, si bien que l'invariance par $(p,q)$ donne $E = \phi^{-1}(D')$ pour une partie $D' \subset \mathbb{Z}$.
+
+Le calcul de $\phi$ sur les $8$ vecteurs de $S_{p,q}$ donne :
+\begin{align*}
+\phi(\pm(p,q)) &= 0, &
+\phi(\pm(q,p)) &= \pm(q^2 - p^2) = \pm a,\\
+\phi(\pm(-p,q)) &= \mp 2pq = \mp b, &
+\phi(\pm(q,-p)) &= \pm(q^2 + p^2) = \pm c,
+\end{align*}
+où $a = q^2 - p^2$, $b = 2pq$ et $c = q^2 + p^2$. Un développement direct donne l'identité pythagoricienne $a^2 + b^2 = (q^2-p^2)^2 + 4p^2q^2 = (q^2+p^2)^2 = c^2$. En outre, $\gcd(a,b,c) = 1$ : tout nombre premier $\ell$ divisant $a$ et $c$ divise $c+a = 2q^2$ et $c-a = 2p^2$ ; comme $\gcd(p,q)=1$, cela impose $\ell = 2$, ce qui est impossible car $c = p^2+q^2 \equiv p+q \equiv 1 \pmod 2$.
+
+Via $\phi$, la condition de défaut nul $\delta_F \equiv 0$ sur $\mathbb{Z}^2$ se traduit sur les classes de $\phi$ par le fait que $D' + A(p,q) = \mathbb{Z}$ est une partition disjointe (chaque entier hors de $D'$ est couvert exactement une fois, et $\pm(p,q)$ envoie $0$ en interne sans collision supplémentaire), où $A(p,q) = \{0, \pm a, \pm b, \pm c\}$ vérifie $|A(p,q)| = 7$ (notons que $a, b, c$ sont des entiers strictement positifs et distincts car $0 < p < q$ entraîne $a < c$, $b < c$, tandis que $a = b$ donnerait $a^2 + a^2 = c^2$, impossible en entiers). Comme $0 \in A(p,q)$, $|A(p,q)| = 7$ est premier et $\gcd(A(p,q)) = \gcd(a,b,c) = 1$, le \textbf{théorème de Newman (1977)}~\cite{Newman1977} (unique résultat externe utilisé) implique que $A(p,q)$ ne peut paver $\mathbb{Z}$ par translation que si $A(p,q)$ forme un système complet de résidus modulo $7$, c'est-à-dire $A(p,q) \bmod 7 = \mathbb{Z}_7$.
+
+Pour que $\{0, \pm a, \pm b, \pm c\}$ couvre les $7$ résidus modulo $7$, l'ensemble $\{a^2, b^2, c^2\} \bmod 7$ doit égaler l'ensemble des trois résidus quadratiques non nuls modulo $7$, à savoir
+\[
+1^2 \equiv 6^2 \equiv 1,\qquad 2^2 \equiv 5^2 \equiv 4,\qquad 3^2 \equiv 4^2 \equiv 2 \pmod 7, \qquad Q_7 = \{1, 2, 4\},
+\]
+car tout carré nul ou répété modulo $7$ laisse au plus $5$ résidus distincts dans $\{0,\pm a,\pm b,\pm c\} \bmod 7$. Ainsi $a^2, b^2, c^2$ doivent être les trois éléments distincts de $Q_7$. Or toutes les sommes de deux éléments distincts de $Q_7$ valent
+\[
+1 + 2 = 3 \notin Q_7,\qquad 1 + 4 = 5 \notin Q_7,\qquad 2 + 4 = 6 \notin Q_7,
+\]
+ce qui contredit $a^2 + b^2 \equiv c^2 \pmod 7$. Une vérification exhaustive sur les $40$ premiers couples de $\mathcal{P}$ confirme $\gcd(a,b,c) = 1$, $|A(p,q)| = 7$ et $A(p,q) \bmod 7 \neq \mathbb{Z}_7$ dans chaque cas.
+\end{proof}
+
+\section{Théorème 3 : Recouvrements périodiques explicites et séparation à \texorpdfstring{$t=21$}{t=21}}
+
+\begin{theorem}[Zèbre $16/19$ et famille $(7t, 7t+1)$]
+\label{thm:covering}
+\begin{enumerate}
+\item Pour le Zèbre $(2,3)$, l'ensemble périodique $E = \{(r,c) \in \mathbb{Z}^2 : 3r - 2c \bmod 19 \in \{0,4,8\}\}$ forme un ensemble dominant d'évasion via un recouvrement périodique de $\mathbb{Z}_{19}$, prouvant $c(2,3) \ge \frac{16}{19} \approx 0{,}842105$.
+\item Pour tout entier $t \ge 1$, posons $(p,q) = (7t, 7t+1) \in \mathcal{P}$ et $m = 98t^2 + 28t + 3$. Avec $D_t \subset \{0,\dots,m-1\}$ défini ci-dessous, l'ensemble bidimensionnel
+\[
+E = \{(r,c) \in \mathbb{Z}^2 : (qr - pc) \bmod m \in D_t\},
+\]
+qui est une réunion de droites parallèles dirigées par $(p,q)$, forme un ensemble dominant d'évasion périodique explicite dans $\Gamma_{p,q}$ via un recouvrement de $\mathbb{Z}_m$, prouvant
+\[
+c(7t, 7t+1) \ge 1 - \frac{14t^2 + 8t + 1}{98t^2 + 28t + 3} = \frac{84t^2 + 20t + 2}{98t^2 + 28t + 3}.
+\]
+En particulier, à $t = 21$ (le sauteur $(147,148)$),
+\[
+c(147, 148) \ge \frac{37466}{43809} > \frac{443}{518} \ge c(1,2), \qquad \text{avec } \frac{37466}{43809} - \frac{443}{518} = \frac{1}{22\,693\,062}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Zèbre $(2,3)$.} Ici $a = 3^2 - 2^2 = 5$, $b = 12$, $c = 13$, et modulo $m = 19$ on a $A(2,3) \bmod 19 = \{0, 5, 14, 12, 7, 13, 6\}$. En prenant $D = \{0,4,8\}$, les trois translatés sont :
+\begin{align*}
+0 + A(2,3) &\equiv \{0, 5, 6, 7, 12, 13, 14\},\\
+4 + A(2,3) &\equiv \{4, 9, 10, 11, 16, 17, 18\},\\
+8 + A(2,3) &\equiv \{8, 13, 14, 15, 1, 2, 3\} \pmod{19}.
+\end{align*}
+Leur réunion recouvre $\mathbb{Z}_{19}$ (notons qu'il s'agit d'un recouvrement périodique et non d'un pavage, car $3 \times 7 = 21 > 19$ et les résidus $13, 14$ sont couverts deux fois). Comme $(2,3)$ préserve $3r - 2c$, chaque classe de $D$ forme un chemin infini dans $E$, donnant la densité $1 - \frac{3}{19} = \frac{16}{19}$.
+
+\textbf{Famille $(7t, 7t+1)$.} Comme $p = 7t$ et $q = 7t+1$ sont consécutifs, $\gcd(p,q)=1$ et $p+q = 14t+1$ est impair. On calcule
+\[
+a = 14t + 1,\qquad b = 98t^2 + 14t,\qquad c = 98t^2 + 14t + 1,\qquad m = c + a + 1 = 98t^2 + 28t + 3.
+\]
+Modulo $m$, on a $c = m - 14t - 2$, $b = m - 14t - 3$, $-a \equiv m - 14t - 1$, $-b \equiv 14t + 3$ et $-c \equiv 14t + 2$, d'où $A(7t,7t+1) \bmod m = \{0\} \cup \{14t+1, 14t+2, 14t+3\} \cup \{m-14t-3, m-14t-2, m-14t-1\}$. Définissons $D_t = D_t^{(1)} \cup D_t^{(2)} \cup D_t^{(3)} \subset \{0,\dots,m-1\}$ par :
+\begin{align*}
+D_t^{(1)} &= \{7j : 0 \le j \le 14t^2 + 4t\},\\
+D_t^{(2)} &= \{7j + 4 : 0 \le j \le 2t - 1\}, \qquad
+D_t^{(3)} = \{m - 14t + 7j : 0 \le j \le 2t - 1\}.
+\end{align*}
+Comme $7(14t^2+4t) = m - 3$ et $m \equiv 3 \pmod 7$, ces trois parties vérifient $D_t^{(1)} \equiv 0$, $D_t^{(2)} \equiv 4$ et $D_t^{(3)} \equiv 3 \pmod 7$ ; elles sont deux à deux disjointes dans $\{0,\dots,m-1\}$ avec $|D_t| = (14t^2+4t+1) + 2t + 2t = 14t^2 + 8t + 1$ (donnant un recouvrement périodique avec $7|D_t| > m$).
+
+Soit $x \in \{0,\dots,m-1\}$ de reste $r \in \{0,\dots,6\}$ modulo $7$ (en notant $m-3 \in D_t^{(1)}$, $m-2 \equiv 1 \pmod 7$ et $m-1 \equiv 2 \pmod 7$) :
+\begin{itemize}
+\item $r = 0$ : $x \in [0,m-3]$ appartient directement à $D_t^{(1)}$ (décalage $0$).
+\item $r \in \{1, 2, 3\}$ : si $x \in [14t+r,\, m-3]$, alors $d = x - (14t+r) \in D_t^{(1)}$ donne $d + (14t+r) = x$ (avec $14t+r \in \{a, -c, -b\} \subset A$). Pour $x \in \{m-2, m-1\}$, $d = m-14t-3 = 7(14t^2+2t) \in D_t^{(1)}$ satisfait $d + (14t+1) = m-2$ et $d + (14t+2) = m-1$. Si $x < 14t+r$, alors $x = 7j+r$ ($0 \le j < 2t$), et $d = m - 14t + 7j \in D_t^{(3)}$ donne $d + (14t+r) \equiv x \pmod m$.
+\item $r \in \{4, 5, 6\}$ : posons $r' = 7 - r \in \{1,2,3\}$. Si $x \le m - 14t - 4$, alors $d = x + (14t+r') \in D_t^{(1)}$ donne $d - (14t+r') = x \pmod m$ (avec $-(14t+r') \in \{-a, c, b\} \subset A$). Les éléments restants de $[m-14t-3,\, m-1]$ congrus à $4,5,6 \pmod 7$ sont de la forme $(m-14t-3) + 7j + s$ ($0 \le j < 2t$, $s \in \{4,5,6\}$), couverts par $d = 7j+4 \in D_t^{(2)}$ via $d + b$, $d + c$ et $d - a \pmod m$.
+\end{itemize}
+Ainsi $D_t + A(7t,7t+1)$ recouvre $\mathbb{Z}_m$ pour tout $t \ge 1$ (vérifié explicitement pour $t = 1,\dots,30$, et BFS $120 \times 120$ vérifié pour $(2,3)$). Poser $E = \{(r,c) \in \mathbb{Z}^2 : (qr - pc) \bmod m \in D_t\}$ définit une réunion de droites parallèles le long de $(p,q)$ dans laquelle chaque droite est un chemin infini dans $\Gamma_{p,q}[E]$ et tout sommet hors de $E$ possède un voisin dans $E$. À $t = 21$, $m = 43809$ et $|D_{21}| = 6343$, d'où $1 - \frac{6343}{43809} = \frac{37466}{43809}$, et le produit en croix confirme $37466 \times 518 - 443 \times 43809 = 1 > 0$.
+\end{proof}
+
+\section{Théorème 4 et Corollaire 1 : Construction universelle en boîte dans \texorpdfstring{$\mathbb{Z}^4$}{Z4}}
+
+\begin{theorem}[Construction universelle en boîte]
+\label{thm:z4box}
+Pour tout $(p,q) \in \mathcal{P}$, posons $L^2 = 2(p^2+q^2)$. Il existe un ensemble dominant d'évasion périodique explicite $E \subset \mathbb{Z}^2$ (de période $7 L^2 \times 7 L^2$) dont le complément occupé $K = \mathbb{Z}^2 \setminus E$ a pour densité exacte
+\[
+d_{\mathrm{box}}(p,q) = \frac{6}{7}\left(1 - \frac{q}{p^2+q^2}\right)^2.
+\]
+\end{theorem}
+
+\begin{corollary}[Saturation asymptotique du plafond $6/7$]
+\label{cor:limit}
+Sur l'ensemble des graphes de sauteurs connexes primitifs $\Gamma_{p,q}$ ($(p,q) \in \mathcal{P}$),
+\[
+\sup_{(p,q) \in \mathcal{P}} c(p,q) = \lim_{p^2 + q^2 \to \infty} c(p,q) = \frac{6}{7},
+\]
+et, d'après le Théorème~\ref{thm:strict} (Section~\ref{sec:strict}), ce supremum n'est jamais atteint comme maximum par aucun sauteur fini $(p,q) \in \mathcal{P}$.
+\end{corollary}
+\begin{proof}[Démonstration du Corollaire~\ref{cor:limit}]
+Comme $0 < p < q$, on a $\frac{q}{p^2+q^2} \le \frac{1}{\sqrt{p^2+q^2}} \to 0$ lorsque $p^2 + q^2 \to \infty$. En combinant le Lemme~\ref{lem:window} ($c(p,q) \le \frac{6}{7}$) et le Théorème~\ref{thm:z4box} ($c(p,q) \ge \frac{6}{7}\bigl(1 - \frac{q}{p^2+q^2}\bigr)^2 \to \frac{6}{7}$ quand $p^2+q^2 \to \infty$), on obtient la limite et le supremum ; la non-atteinte est prouvée inconditionnellement au Théorème~\ref{thm:strict}.
+\end{proof}
+
+\begin{proof}[Démonstration du Théorème~\ref{thm:z4box}]
+\textbf{1. Relèvement orthogonal, mineurs $2\times 2$ et bijection sur $\{0,\dots,L^2-1\}^2$.}
+Définissons l'homomorphisme surjectif $\pi : \mathbb{Z}^4 \to \mathbb{Z}^2$ sur la base canonique $\{e_1,e_2,e_3,e_4\}$ par
+\[
+\pi(e_1) = (p,q),\qquad \pi(e_2) = (q,p),\qquad \pi(e_3) = (-p,q),\qquad \pi(e_4) = (q,-p),
+\]
+représenté par la matrice $2 \times 4$ $\Pi = \begin{pmatrix} p & q & -p & q \\ q & p & q & -p \end{pmatrix}$ de lignes $a_1 = (p,q,-p,q)$ et $a_2 = (q,p,q,-p)$. Ses six mineurs $2 \times 2$ sont $\pm(q^2 - p^2)$, $\pm 2pq$ et $\pm(p^2 + q^2)$. Comme montré au Théorème~\ref{thm:mod7}, $\gcd(q^2 - p^2, 2pq, p^2 + q^2) = 1$, si bien que la forme normale de Smith de $\Pi$ est $(1,1)$ et $\pi(\mathbb{Z}^4) = \mathbb{Z}^2$.
+
+Introduisons les deux vecteurs entiers du noyau
+\[
+w_1 = (q, -p, -q, -p), \qquad w_2 = (p, -q, p, q).
+\]
+Un calcul direct donne $\pi(w_1) = \pi(w_2) = (0,0)$, $a_1 \cdot a_2 = w_1 \cdot w_2 = a_i \cdot w_j = 0$, et $\|a_1\|^2 = \|a_2\|^2 = \|w_1\|^2 = \|w_2\|^2 = 2(p^2+q^2) = L^2$. Ainsi la matrice $4 \times 4$ $M = (a_1; a_2; w_1; w_2)$ satisfait $M M^T = L^2 I_4$, donc $|\det M| = L^4$. Posons $K_0 = \ker(\pi) \cap \mathbb{Z}^4$ et $\Lambda_{p,q} = \mathbb{Z} w_1 \oplus \mathbb{Z} w_2 \subseteq K_0$. Comme $\pi(a_1) = (L^2, 0)$ et $\pi(a_2) = (0, L^2)$, l'image $\pi(\mathbb{Z}a_1 \oplus \mathbb{Z}a_2 \oplus \Lambda_{p,q}) = L^2\mathbb{Z}^2$ est d'indice $L^4$ dans $\mathbb{Z}^2$, d'où
+\[
+L^4 = |\det M| = [\mathbb{Z}^4 : \mathbb{Z}a_1 \oplus \mathbb{Z}a_2 \oplus \Lambda_{p,q}] = [\mathbb{Z}^2 : L^2\mathbb{Z}^2]\,[K_0 : \Lambda_{p,q}] = L^4\,[K_0 : \Lambda_{p,q}].
+\]
+On en déduit $[K_0 : \Lambda_{p,q}] = 1$, c'est-à-dire $\ker(\pi) \cap \mathbb{Z}^4 = \Lambda_{p,q}$.
+
+Pour tout $x = (r,c) \in \mathbb{Z}^2$, choisissons un antécédent $z^{(0)} \in \mathbb{Z}^4$ tel que $\pi(z^{(0)}) = x$ et effectuons la division euclidienne par $L^2$ :
+\[
+z^{(0)} \cdot w_1 = k_1 L^2 + u_1,\qquad z^{(0)} \cdot w_2 = k_2 L^2 + u_2,\qquad u_1, u_2 \in \{0,\dots, L^2 - 1\}.
+\]
+En posant $\sigma(x) = z^{(0)} - k_1 w_1 - k_2 w_2$, on obtient l'unique représentant de $x$ modulo $\Lambda_{p,q}$ dans la boîte entière
+\[
+F = \{z \in \mathbb{Z}^4 : 0 \le z \cdot w_1 < L^2,\ 0 \le z \cdot w_2 < L^2\}.
+\]
+De plus, l'application $\psi : \{0,\dots,L^2-1\}^2 \to \{0,\dots,L^2-1\}^2$ définie par $(r,c) \mapsto (\sigma(r,c)\cdot w_1,\ \sigma(r,c)\cdot w_2)$ est bijective. En effet, si $\psi(r,c) = \psi(r',c')$, alors $d = \sigma(r,c) - \sigma(r',c') \in \mathbb{Z}^4$ vérifie $d \cdot w_1 = d \cdot w_2 = 0$. Puisque $M^{-1} = \frac{1}{L^2} M^T$, on a $L^2 d = (r-r') a_1 + (c-c') a_2$. En additionnant et en soustrayant la première et la troisième composante de $(r-r')a_1 + (c-c')a_2$ (qui sont divisibles par $L^2 = 2(p^2+q^2)$), il vient $2(c-c')q \equiv 0$ et $2(r-r')p \equiv 0 \pmod{2(p^2+q^2)}$ ; comme $\gcd(p, p^2+q^2) = \gcd(q, p^2+q^2) = 1$, $(p^2+q^2)$ divise à la fois $r-r'$ et $c-c'$. En écrivant $r-r' = \alpha(p^2+q^2)$ et $c-c' = \beta(p^2+q^2)$, la première et la deuxième composante modulo $2(p^2+q^2)$ imposent $\alpha p + \beta q \equiv 0$ et $\alpha q + \beta p \equiv 0 \pmod 2$. Comme $p+q$ est impair, $\alpha$ et $\beta$ sont tous deux pairs, d'où $L^2 \mid (r-r')$ et $L^2 \mid (c-c')$, ce qui force $(r,c) = (r',c')$.
+
+\textbf{2. Cœur de Hamming, couture vide et évasion monotone.}
+Définissons le \emph{cœur} $C \subset F$ et l'ossature vide $E \subset \mathbb{Z}^2$ (avec $\sigma(x) = (z_1,z_2,z_3,z_4)$) par :
+\[
+C = \{z \in F : q \le z\cdot w_1 < L^2 - q,\ q \le z\cdot w_2 < L^2 - q\},
+\]
+\[
+x \in E \iff \sigma(x) \notin C \quad \text{ou} \quad h(\sigma(x)) := z_1 + 2z_2 + 3z_3 \equiv 0 \pmod 7.
+\]
+La Figure~\ref{fig:box} illustre cette géométrie. Vérifions la domination et l'évasion par composantes infinies :
+\begin{enumerate}
+\item \emph{Domination de $K$ :} si $x \notin E$, alors $z = \sigma(x) \in C$ et $h(z) \not\equiv 0 \pmod 7$. Les six pas $\pm e_1, \pm e_2, \pm e_3$ décalent $h(z)$ de $\pm 1, \pm 2, \pm 3 \pmod 7$, si bien qu'un unique pas $\varepsilon e_i$ ($i \in \{1,2,3\}$, $\varepsilon \in \{\pm 1\}$) donne $h(z + \varepsilon e_i) \equiv 0 \pmod 7$. Comme $|(\varepsilon e_i)\cdot w_j| \le q$ pour $j=1,2$ et $z \in C$, le voisin $z' = z + \varepsilon e_i$ vérifie $0 \le z'\cdot w_j < L^2$, d'où $z' \in F$ et $\sigma(x + \pi(\varepsilon e_i)) = z'$. Que $z' \in C$ (avec $h(z') \equiv 0 \pmod 7$) ou $z' \in F \setminus C$, on a $x + \pi(\varepsilon e_i) \in E$.
+\item \emph{Évasion du cœur vers la couture :} depuis tout $z \in C$ vérifiant $h(z) \equiv 0 \pmod 7$, itérer le pas $+e_4$ (c'est-à-dire $+(q,-p)$ dans $\mathbb{Z}^2$) applique $(u_1, u_2) \mapsto (u_1 - p, u_2 + q)$ tout en conservant $h(z+e_4) = h(z) \equiv 0 \pmod 7$. Comme $u_2$ croît strictement de $q$ et $u_1$ décroît strictement de $p$ à chaque pas, la trajectoire sort de $C$ en un nombre fini d'étapes en entrant soit d'abord dans la couture verticale $0 \le u_1 < q$, soit d'abord dans la couture horizontale $L^2 - q \le u_2 < L^2$ ; dans les deux cas elle atterrit dans $F \setminus C \subset E$.
+\item \emph{Évasion à l'infini dans le réseau de coutures :} dans $\mathbb{Z}^2$, la réunion $\widetilde{\Sigma} = \{x \in \mathbb{Z}^2 : \sigma(x) \notin C\}$ est formée de bandes horizontales de largeur $2q$ centrées sur $u_2 \equiv 0 \pmod{L^2}$ et de bandes verticales de largeur $2q$ centrées sur $u_1 \equiv 0 \pmod{L^2}$, là où $[L^2-q, L^2)$ d'une cellule jouxte $[0, q)$ de la suivante. Sur une bande horizontale $-q \le \tilde{u}_2 < q$ (où $\tilde{u}_2$ désigne le représentant centré de $z\cdot w_2 \bmod L^2$), les deux sauts $+e_1 = (p,q)$ et $-e_3 = (p,-q)$ font progresser la coordonnée $x$ dans $\mathbb{Z}^2$ de $+p > 0$, tandis que $e_1\cdot w_2 = +p$ et $(-e_3)\cdot w_2 = -p$. Comme $p < q$, prendre $+e_1$ lorsque $\tilde{u}_2 < 0$ et $-e_3$ lorsque $\tilde{u}_2 \ge 0$ préserve $\tilde{u}_2 \in [-q,q)$ et fait croître $x$ indéfiniment. Symétriquement, sur une bande verticale $-q \le \tilde{u}_1 < q$, prendre $-e_2 = (-q,-p)$ ($\Delta u_1 = +p$) lorsque $\tilde{u}_1 < 0$ et $+e_4 = (q,-p)$ ($\Delta u_1 = -p$) lorsque $\tilde{u}_1 \ge 0$ préserve $\tilde{u}_1 \in [-q,q)$ tout en faisant décroître $y$ de $-p < 0$ indéfiniment.
+\end{enumerate}
+
+\textbf{3. Décompte exact sur la période complète $7L^2 \times 7L^2$.}
+La translation de $x \in \mathbb{Z}^2$ par $(L^2, 0)$ ou $(0, L^2)$ ajoute $a_1$ ou $a_2$ à $\sigma(x)$, laissant $(u_1,u_2)$ invariant et décalant $h(\sigma(x)) \bmod 7$ de $h(a_1) = 2(q-p)$ ou $h(a_2) = 2(p+2q)$. La configuration est donc $P$-périodique selon les deux axes pour $P = 7L^2$. De plus, $(h(a_1), h(a_2)) \not\equiv (0,0) \pmod 7$ : sinon $q \equiv p$ et $3p \equiv 0 \pmod 7$, forçant $7 \mid p, q$, ce qui contredit $\gcd(p,q)=1$. Ainsi, à travers le tableau $7 \times 7$ de blocs $L^2 \times L^2$ dans une période $7L^2 \times 7L^2$, chaque couple $(u_1,u_2) \in \{0,\dots,L^2-1\}^2$ (réalisé exactement une fois par bloc grâce à la bijection $\psi$) apparaît $49$ fois : $7$ fois avec $h \equiv 0 \pmod 7$ et $42$ fois avec $h \not\equiv 0 \pmod 7$. Comme $C$ contient $(L^2 - 2q)^2$ couples $(u_1,u_2)$, le nombre exact de pièces de $K = \mathbb{Z}^2 \setminus E$ sur une période $P \times P$ ($P^2 = 49L^4$) vaut $42(L^2 - 2q)^2$, donnant pour $K$ la densité exacte :
+\[
+\frac{42(L^2 - 2q)^2}{49 L^4} = \frac{6}{7}\left(1 - \frac{2q}{L^2}\right)^2 = \frac{6}{7}\left(1 - \frac{q}{p^2+q^2}\right)^2. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[scale=0.80]
+  \fill[black!10] (0,0) rectangle (7.4,7.4);
+  \fill[black!28] (1.1,1.1) rectangle (6.3,6.3);
+  \draw[step=0.52cm,white,very thin] (1.1,1.1) grid (6.3,6.3);
+  \draw[black,thick] (0,0) rectangle (7.4,7.4);
+  \draw[black,dashed,thick] (1.1,1.1) rectangle (6.3,6.3);
+
+  \node[font=\small\bfseries,align=center,fill=white,fill opacity=0.92,text opacity=1,inner sep=3pt,rounded corners=1pt] at (3.7,3.3) {Cœur $C = [q, L^2-q)^2$\\Densité remplie : $\frac{6}{7}$};
+  \node[font=\scriptsize,align=center] at (3.7,0.55) {Couture vide basse $[0,q)$ ($e\equiv 1$)};
+  \node[font=\scriptsize,anchor=west] at (0.12,6.85) {Couture haute $[L^2-q,L^2)$};
+
+  \draw[-{Latex[length=2.4mm]},very thick,black] (2.3,4.2) -- (1.6,6.45) node[midway,right,font=\scriptsize,fill=white,inner sep=1.5pt] {$+e_4\ (-p, +q)$};
+
+  \draw[-{Latex[length=2.2mm]},thick,black] (4.85,6.65) -- (5.25,7.05) -- (5.65,6.65) -- (6.05,7.05) -- (6.45,6.65) -- (7.15,6.65);
+  \node[font=\scriptsize,anchor=west] at (3.75,7.75) {Évasion couture $\{+e_1,-e_3\}$ ($\Delta x = +p > 0$)};
+
+  \draw[<->,thin] (-0.35,0) -- (-0.35,1.1) node[midway,left,font=\scriptsize] {$q$};
+  \draw[<->,thin] (0,-0.4) -- (7.4,-0.4) node[midway,below,font=\scriptsize] {$L^2 = 2(p^2+q^2)$};
+  \node[font=\scriptsize,rotate=90] at (7.8,3.7) {$u_2 = z\cdot w_2$};
+\end{tikzpicture}
+\caption{Boîte entière $F = [0, L^2)^2$ en coordonnées $(u_1, u_2) = (z\cdot w_1, z\cdot w_2)$. Les épines du cœur avancent par $+e_4$ ($\Delta u_1 = -p$, $\Delta u_2 = +q$) jusqu'à entrer dans la couture vide verticale ou horizontale d'épaisseur $q$, puis s'évadent à l'infini dans $\mathbb{Z}^2$ le long des bandes fusionnées de largeur $2q$.}
+\label{fig:box}
+\end{figure}
+
+La table~\ref{tab:thm4} vérifie le décompte exact case par case sur des périodes complètes $7L^2 \times 7L^2$ pour quatre petits sauteurs et rapporte des vérifications par parcours en largeur (BFS) sur grille $120 \times 120$ (cavaliers et cases d'épine atteignant le bord à $100\,\%$).
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{ccccccc}
+\toprule
+$(p,q)$ & $L^2$ & Période $P$ & Décompte $P \times P$ exact & Densité exacte & BFS $120^2$ & Densité $120^2$ \\
+\midrule
+$(1,2)$ & $10$ & $70$ & $1512 / 4900$ & $54/175 \approx 0{,}308571$ & $4446/4446$ ($100\,\%$) & $0{,}308750$ \\
+$(2,3)$ & $26$ & $182$ & $16800 / 33124$ & $600/1183 \approx 0{,}507185$ & $7291/7291$ ($100\,\%$) & $0{,}506319$ \\
+$(1,4)$ & $34$ & $238$ & $28392 / 56644$ & $1014/2023 \approx 0{,}501236$ & — & — \\
+$(3,4)$ & $50$ & $350$ & $74088 / 122500$ & $378/625 = 0{,}604800$ & — & — \\
+$(3,8)$ & $146$ & $1022$ & — & $0{,}679570$ & $9686/9686$ ($100\,\%$) & $0{,}672639$ \\
+$(5,12)$ & $338$ & $2366$ & — & $0{,}739740$ & $10601/10601$ ($100\,\%$) & $0{,}736181$ \\
+$(8,15)$ & $578$ & $4046$ & — & $0{,}770475$ & $11081/11081$ ($100\,\%$) & $0{,}769514$ \\
+\bottomrule
+\end{tabular}
+\caption{Décomptes exacts case par case sur périodes complètes $7L^2 \times 7L^2$ et vérifications d'évasion par BFS $120\times 120$ pour le Théorème~\ref{thm:z4box}.}
+\label{tab:thm4}
+\end{table}
+
+\section{Théorème 5 : Non-saturation stricte universelle \texorpdfstring{$c(p,q) < 6/7$}{c(p,q) < 6/7}}
+\label{sec:strict}
+
+\begin{theorem}[Non-saturation stricte universelle]
+\label{thm:strict}
+Pour tout sauteur connexe primitif $(p,q) \in \mathcal{P}$ ($1 \le p < q$, $\gcd(p,q)=1$, $p+q$ impair), on a strictement
+\[
+c(p,q) < \frac{6}{7}.
+\]
+En conséquence, le supremum universel $\sup_{(p,q)\in\mathcal{P}} c(p,q) = \frac{6}{7}$ (Corollaire~\ref{cor:limit}) est approché lorsque $p^2 + q^2 \to \infty$, mais n'est jamais atteint comme maximum par aucun sauteur fini.
+\end{theorem}
+
+\begin{proof}
+Supposons par l'absurde que $c(p,q) = \frac{6}{7}$ pour un couple $(p,q) \in \mathcal{P}$. Posons $s_1 = (p,q)$, $s_2 = (q,p)$, $s_3 = (-p,q)$ et $s_4 = (q,-p)$, de sorte que $S_{p,q} = \{\pm s_1, \pm s_2, \pm s_3, \pm s_4\}$.
+
+\textbf{Étape 0 (Réduction par compacité).}
+D'après la Proposition~\ref{prop:compactness}, $c(p,q) = \frac{6}{7}$ entraîne l'existence d'une configuration globale à défaut nul $(E, F)$ sur $\mathbb{Z}^2$ (vérifiant $\delta_F(x) = 0$ et $\mathrm{outdeg}_F(x) = e(x)$ pour tout $x \in \mathbb{Z}^2$, avec $F$ acyclique). Par le Lemme~\ref{lem:parallelogram}, toute composante connexe de $\Gamma_{p,q}[E]$ est soit une droite bi-infinie $u_0 + \mathbb{Z}s$, soit une demi-droite $u_0 + \mathbb{N}s$ le long d'un unique vecteur de saut $s \in S_{p,q}$. En particulier, chaque composante connexe de $\Gamma_{p,q}[E]$ contient au plus un sommet de degré~$1$ dans $\Gamma_{p,q}[E]$.
+
+\textbf{Étape A (Élimination des demi-droites par compacité).}
+Notons $U = \{u \in E : \deg_{\Gamma_{p,q}[E]}(u) = 1\}$ l'ensemble des extrémités de demi-droites. Pour tout entier $N \ge 1$ et tout $u_0 \in U \cap [0,N)^2$ (extrémité d'une unique demi-droite $u_0 + \mathbb{N}s$), définissons
+\[
+k_{\max}(u_0) = \max\{k \ge 0 : u_0 + k s \in [0,N)^2\}, \qquad v(u_0) = u_0 + k_{\max}(u_0) s.
+\]
+Comme $v(u_0) + s \notin [0,N)^2$ et $\|s\|_\infty = q$, le point $v(u_0)$ appartient à la bande frontière $\{x \in [0,N)^2 : \operatorname{dist}_\infty(x,\, \mathbb{Z}^2 \setminus [0,N)^2) \le q\}$, dont le cardinal est au plus $4qN$. Puisque des sommets distincts $u_0 \in U$ appartiennent à des composantes connexes distinctes de $\Gamma_{p,q}[E]$, l'application $u_0 \mapsto v(u_0)$ est injective sur $U \cap [0,N)^2$, ce qui donne $|U \cap [0,N)^2| \le 4qN$.
+
+À présent, pour chaque entier $R \ge 1$, posons $M = 4q(2R+1) + 1$ et $N = M(2R+1)$, et partitionnons $[0,N)^2$ en $M^2$ translatés disjoints de $[-R,R]^2$. Puisque
+\[
+|U \cap [0,N)^2| \le 4qN = 4q(2R+1)M < M^2,
+\]
+au moins un translaté $x_R + [-R,R]^2$ est disjoint de $U$. Par compacité séquentielle de $\{0,1\}^{\mathbb{Z}^2}$, quitte à extraire une sous-suite, les indicatrices translatées $y \mapsto \mathbf{1}_E(x_R + y)$ convergent ponctuellement sur $\mathbb{Z}^2$ vers $\mathbf{1}_{E^*}$ pour un certain $E^* \subseteq \mathbb{Z}^2$. Pour tout $y \in \mathbb{Z}^2$, les contraintes locales de défaut nul dans $(E,F)$ en $x_R + y$ (pour $x_R + y \notin E$ : $|N(x_R + y) \cap E| = 1$ ; pour $x_R + y \in E \setminus U$ : $N(x_R + y) \cap E = \{x_R + y + s_i,\ x_R + y - s_i\}$ pour un certain $i \in \{1,2,3,4\}$) ne dépendent que de $y + S_{p,q}$, et dès que $R > \|y\|_\infty + q$ on a $x_R + y \notin U$. Par passage à la limite ponctuelle, tout $y \notin E^*$ vérifie $|N(y) \cap E^*| = 1$, et tout $y \in E^*$ vérifie $N(y) \cap E^* = \{y + s_i,\ y - s_i\}$ pour un unique $i \in \{1,2,3,4\}$. Ainsi $E^*$ se partitionne exactement en
+\[
+E^* = E_1 \sqcup E_2 \sqcup E_3 \sqcup E_4,
+\]
+où chaque $E_i$ est une réunion de droites bi-infinies parallèles à $s_i$.
+
+\textbf{Étape B (Double périodicité par différences finies).}
+Comme $\gcd(p,q)=1$, pour chaque $i \in \{1,2,3,4\}$ l'application linéaire $\phi_i(x) = \det(s_i, x) : \mathbb{Z}^2 \to \mathbb{Z}$ est surjective et de noyau $\ker(\phi_i) = \mathbb{Z} s_i$. Puisque $E_i$ est invariant par translation de $\pm s_i$, il existe une unique fonction indicatrice $f_i : \mathbb{Z} \to \{0,1\}$ telle que $\mathbf{1}_{E_i}(x) = f_i(\phi_i(x))$ pour tout $x \in \mathbb{Z}^2$. Un calcul direct montre que pour tout $i$,
+\[
+\{\det(s_i, s) : s \in S_{p,q} \setminus \{\pm s_i\}\} = \{\pm a, \pm b, \pm c\},
+\]
+où $a = q^2 - p^2$, $b = 2pq$ et $c = p^2 + q^2$ sont strictement positifs et distincts (en effet $c > \max(a,b)$, et $a = b$ impliquerait $(q-p)^2 = 2p^2$, impossible en entiers). Posons $A = \{0, \pm a, \pm b, \pm c\}$ et définissons $g_i(n) = \sum_{u \in A} f_i(n + u)$ pour $n \in \mathbb{Z}$.
+
+Pour tout $x \in \mathbb{Z}^2$, observons que $g_i(\phi_i(x)) = \mathbf{1}_{E_i}(x) + \sum_{s \in S_{p,q} \setminus \{\pm s_i\}} \mathbf{1}_{E_i}(x + s)$ vaut $1$ si $x \in E_i$ (car alors $x + s \notin E^*$ pour tout $s \notin \{\pm s_i\}$) et vaut $|N(x) \cap E_i|$ si $x \notin E_i$ (en utilisant $x \pm s_i \notin E_i$ par invariance de $E_i$ selon $\pm s_i$). L'examen des deux cas $x \notin E^*$ (où $|N(x) \cap E^*| = 1$, donc un seul $E_i$ contribue $1$ et les trois autres $0$) et $x \in E_{i_0}$ (où $g_{i_0}(\phi_{i_0}(x)) = 1$ et $N(x) \cap E_j = \emptyset$ pour $j \neq i_0$, d'où $g_j(\phi_j(x)) = 0$) établit l'identité exacte
+\[
+\sum_{i=1}^{4} g_i(\phi_i(x)) = 1 \qquad \text{pour tout } x \in \mathbb{Z}^2,
+\]
+et en particulier $g_i(n) \in \{0,1\}$ pour tout $n \in \mathbb{Z}$ (en choisissant $x \in \phi_i^{-1}(n)$). Notons $(T_v h)(x) = h(x + v)$ l'opérateur de translation sur $\mathbb{Z}^2$ (et de même $(T_d f)(n) = f(n+d)$ sur $\mathbb{Z}$). Pour tout $j \neq i$, on a $(T_{s_j} - I)(g_j \circ \phi_j) = 0$ puisque $\phi_j(s_j) = 0$. L'application de l'opérateur aux différences commutant $\prod_{j \neq i} (T_{s_j} - I)$ à l'identité $\sum_{k=1}^4 g_k \circ \phi_k = 1$ annule $1$ et chaque terme $g_j \circ \phi_j$ ($j \neq i$), d'où $\bigl(\prod_{j \neq i} (T_{s_j} - I)\bigr)(g_i \circ \phi_i) = 0$. Sur l'image de $\phi_i$, la translation par $s_j$ ($j \neq i$) décale $\phi_i(x)$ de $\det(s_i, s_j) \in \{\pm a, \pm b, \pm c\}$ (couvrant un représentant dans chacune des trois paires $\{\pm a\}, \{\pm b\}, \{\pm c\}$). Par $T_{-d} - I = -T_{-d}(T_d - I)$, inversibilité des translations $T_{-d}$ et surjectivité de $\phi_i : \mathbb{Z}^2 \to \mathbb{Z}$, on obtient
+\[
+(T_a - I)(T_b - I)(T_c - I)\, g_i = 0 \qquad \text{sur } \mathbb{Z}.
+\]
+En posant $L = \operatorname{lcm}(a, b, c)$, comme $T_L - I$ est divisible par chacun des facteurs $T_a - I$, $T_b - I$ et $T_c - I$ dans l'anneau $\mathbb{Z}[T_1, T_1^{-1}]$, il s'ensuit que $(T_L - I)^3 g_i = 0$. Pour chaque $n \in \mathbb{Z}$, la suite $k \mapsto g_i(n + kL)$ vérifie l'équation aux différences d'ordre trois $\Delta^3 = 0$, donc est un polynôme en $k$ de degré au plus $2$ ; étant bornée dans $\{0,1\}$ pour tout $k \in \mathbb{Z}$, elle est constante. Ainsi $g_i(n + L) = g_i(n)$ pour tout $n \in \mathbb{Z}$.
+
+Puisque $\max(A) = c$ et $\min(A) = -c$, la relation $\sum_{u \in A} f_i(m + c + u) = g_i(m + c)$ s'écrit
+\[
+f_i(m + 2c) = g_i(m + c) - \sum_{u \in A \setminus \{c\}} f_i(m + c + u)
+\]
+ainsi que
+\[
+f_i(m) = g_i(m + c) - \sum_{u \in A \setminus \{-c\}} f_i(m + c + u).
+\]
+Ainsi $f_i(m + 2c)$ est uniquement déterminé vers l'avant par la fenêtre de taille $2c$ $(f_i(m),\dots,f_i(m+2c-1))$ et $g_i(m+c)$, et $f_i(m)$ est uniquement déterminé vers l'arrière par $(f_i(m+1),\dots,f_i(m+2c))$ et $g_i(m+c)$. Pour tout $k \in \mathbb{Z}$, posons $W_k = (f_i(kL),\dots,f_i(kL+2c-1)) \in \{0,1\}^{2c}$. Parce que $g_i$ est $L$-périodique, la règle déterministe faisant passer de $W_k$ à $W_{k+1}$ n'utilise que $(g_i(kL + c),\dots,g_i(kL + c + L - 1)) = (g_i(c),\dots,g_i(c+L-1))$, donc est indépendante de $k$ et inversible sur $\{W_k : k \in \mathbb{Z}\}$. Par le principe des tiroirs, parmi $W_0, W_1, \dots, W_{2^{2c}} \in \{0,1\}^{2c}$, il existe $0 \le r < s \le 2^{2c}$ tels que $W_r = W_s$. En posant $M_i = (s - r)L > 0$, on a $g_i(n + M_i) = g_i(n)$ pour tout $n \in \mathbb{Z}$ et $f_i(n + M_i) = f_i(n)$ pour $n \in [rL, rL+2c) \cap \mathbb{Z}$ ; une récurrence immédiate pas à pas vers l'avant et vers l'arrière donne $f_i(n + M_i) = f_i(n)$ pour tout $n \in \mathbb{Z}$. Chaque $E_i$ est donc doublement périodique selon $(M_i, 0)$ et $(0, M_i)$, et $e^* = \mathbf{1}_{E^*}$ est doublement périodique de période $T = \operatorname{lcm}(M_1, M_2, M_3, M_4)$ le long de $(1,0)$ et de $(0,1)$.
+
+\textbf{Étape C (Équation exacte sur le tore).}
+En passant au tore fini $G = (\mathbb{Z}/T\mathbb{Z})^2$ et en notant $E^*_G = \{x \in G : e^*(x) = 1\}$, la condition de défaut nul $\delta \equiv 0$ sur $E^*$ devient
+\[
+\sum_{s \in S_{p,q}} e^*(x + s) - e^*(x) = 1 \qquad \text{pour tout } x \in G.
+\]
+La somme sur tout $x \in G$ donne $(8 - 1)|E^*_G| = |G| = T^2$, soit $7|E^*_G| = T^2$. D'où $7 \mid T$ ; en écrivant $T = 7^k m$ avec $k \ge 1$ et $7 \nmid m$, on obtient
+\[
+|E^*_G| = 7^{2k-1} m^2.
+\]
+
+\textbf{Étape D (Obstruction cyclotomique).}
+Soient $H = (\mathbb{Z}/7^k\mathbb{Z})^2$ et $\pi_H : G \to H$ la réduction modulo $7^k$. Définissons la transformée de Fourier $\widehat{e^*}(\chi) = \sum_{x \in G} e^*(x)\,\overline{\chi(x)}$ pour tout caractère $\chi \in \widehat{G}$. Tout caractère non trivial $\psi \in \widehat{H} \setminus \{1_H\}$ a pour ordre exact $7^j$ pour un certain $1 \le j \le k$, de sorte que son relèvement $\chi = \psi \circ \pi_H \in \widehat{G}$ s'écrit $\chi(x) = \zeta^{\ell(x)}$, où $\zeta = e^{2\pi i / 7^j}$ et $\ell : \mathbb{Z}^2 \to \mathbb{Z}/7^j\mathbb{Z}$ est un homomorphisme surjectif. Le produit scalaire de l'identité du tore $\sum_{s \in S_{p,q}} e^*(x + s) - e^*(x) = 1$ avec $\chi$ (en utilisant $\sum_{x \in G} \overline{\chi(x)} = 0$ puisque $\chi \neq 1_G$) donne
+\[
+\left(\sum_{s \in S_{p,q}} \chi(s) - 1\right) \widehat{e^*}(\chi) = 0.
+\]
+Supposons par l'absurde que $\sum_{s \in S_{p,q}} \zeta^{\ell(s)} - 1 = 0$. En choisissant des représentants entiers $\ell(s) \in \{0,\dots,7^j - 1\}$, le polynôme
+\[
+P(X) = \sum_{s \in S_{p,q}} X^{\ell(s)} - 1 = \sum_{r=0}^{7^j - 1} c_r X^r \in \mathbb{Z}[X]
+\]
+s'annule en $\zeta$, donc est divisible dans $\mathbb{Z}[X]$ par le $7^j$-ième polynôme cyclotomique irréductible $\Phi_{7^j}(X) = \sum_{t=0}^{6} X^{t \cdot 7^{j-1}}$. Comme $\deg P \le 7^j - 1$ et $\deg \Phi_{7^j} = 6 \cdot 7^{j-1}$, il existe $Q(X) = \sum_{u=0}^{7^{j-1}-1} q_u X^u \in \mathbb{Z}[X]$ tel que $P(X) = Q(X)\,\Phi_{7^j}(X)$, ce qui impose
+\[
+c_{u + t \cdot 7^{j-1}} = q_u \qquad \text{pour tous } 0 \le u < 7^{j-1} \text{ et } 0 \le t \le 6.
+\]
+Prendre $t = 1$ donne $q_u = c_{u + 7^{j-1}} \ge 0$ pour tout $0 \le u < 7^{j-1}$ (car le terme constant $-1$ n'affecte que $c_0$). Comme $\ell(-s) = -\ell(s)$ et $7^j$ est impair, le nombre de $s \in S_{p,q}$ tels que $\ell(s) = 0$ est pair, si bien que $q_0 = c_0 = |\{s \in S_{p,q} : \ell(s) = 0\}| - 1$ est impair et positif ou nul, donc $q_0 \ge 1$. L'évaluation $P(1) = Q(1)\,\Phi_{7^j}(1)$ donne $7 = 7 \sum_{u=0}^{7^{j-1}-1} q_u$, ce qui avec $q_u \ge 0$ et $q_0 \ge 1$ force $q_0 = 1$ et $q_u = 0$ pour tout $1 \le u < 7^{j-1}$.
+
+Si $j \ge 2$, alors $q_u = 0$ pour $u \ge 1$ implique $7^{j-1} \mid \ell(s)$ (en particulier $7 \mid \ell(s)$) pour tout $s \in S_{p,q}$ ; comme $S_{p,q}$ engendre $\mathbb{Z}^2$ par le Lemme~\ref{lem:conn}, ceci contredit la surjectivité de $\ell : \mathbb{Z}^2 \to \mathbb{Z}/7^j\mathbb{Z}$. Si $j = 1$, alors $q_0 = 1$ signifie $c_0 = c_1 = \dots = c_6 = 1$, donc $\{\ell(s) : s \in S_{p,q}\} = \{0, 0, 1, 2, 3, 4, 5, 6\} \pmod 7$ avec une unique paire opposée $\{\pm s_i\}$ dans $\ker(\ell)$. Puisque $\gcd(p,q)=1$, on a $s_i \not\equiv (0,0) \pmod 7$, si bien que la surjectivité de $\ell : \mathbb{Z}^2 \to \mathbb{Z}/7\mathbb{Z}$ jointe à $\ell(s_i) = 0$ impose $\ell(x) \equiv \mu \det(s_i, x) \pmod 7$ pour un certain $\mu \in (\mathbb{Z}/7\mathbb{Z})^*$ (sans recours à une symétrie de $D_4$). Par conséquent,
+\[
+\{\pm \mu a,\ \pm \mu b,\ \pm \mu c\} \bmod 7 = \{1,2,3,4,5,6\} \pmod 7,
+\]
+d'où $\{\mu^2 a^2, \mu^2 b^2, \mu^2 c^2\} \bmod 7 = Q_7 = \{1,2,4\}$ puis $\{a^2, b^2, c^2\} \bmod 7 = \{1,2,4\}$, contredisant $a^2 + b^2 = c^2$ exactement comme au Théorème~\ref{thm:mod7}.
+
+\textbf{Étape E (Contradiction par inversion de Fourier).}
+Par suite, $\sum_{s \in S_{p,q}} \chi(s) - 1 \neq 0$, ce qui entraîne $\widehat{e^*}(\psi \circ \pi_H) = 0$ pour tout caractère non trivial $\psi \in \widehat{H} \setminus \{1_H\}$. En définissant la somme sur les fibres $N(y) = \sum_{x \in \pi_H^{-1}(y)} e^*(x)$ pour $y \in H$, sa transformée de Fourier discrète sur $H$ vérifie $\widehat{N}(\psi) = \widehat{e^*}(\psi \circ \pi_H) = 0$ pour tout $\psi \neq 1_H$. Par inversion de Fourier sur $H$, $N(y)$ est constante sur $H$ et vaut
+\[
+N(y) = \frac{1}{|H|}\sum_{y' \in H} N(y') = \frac{|E^*_G|}{|H|} = \frac{7^{2k-1} m^2}{7^{2k}} = \frac{m^2}{7}.
+\]
+Comme $N(y) \in \mathbb{Z}$, on obtient $7 \mid m$, contredisant $7 \nmid m$. Ainsi $c(p,q) < \frac{6}{7}$.
+\end{proof}
+
+\begin{remark}[Non-constructivité et vérification cyclotomique exacte]
+Puisque le Théorème~\ref{thm:strict} repose sur la compacité séquentielle (Proposition~\ref{prop:compactness}, Étape~A) et sur le principe des tiroirs (Étape~B), sa preuve est non constructive et ne fournit pas d'écart quantitatif explicite $\varepsilon(p,q) > 0$ tel que $c(p,q) \le \frac{6}{7} - \varepsilon(p,q)$ (à la différence de la borne explicite $\frac{443}{518}$ du Théorème~\ref{thm:knight} pour $(1,2)$). À titre de vérification numérique indépendante, l'étape~\texttt{Check~5} de \texttt{verify\_all\_4\_theorems.py} vérifie la non-divisibilité exacte par $\Phi_7(X)$ ($48$ homomorphismes surjectifs par sauteur) et $\Phi_{49}(X)$ ($2\,352$ homomorphismes surjectifs par sauteur) sur l'ensemble des $178$ sauteurs connexes primitifs $(p,q) \in \mathcal{P}$ avec $q < 30$ ($427\,200$ vérifications entières exactes, aucune annulation).
+\end{remark}
+
+\section{Problèmes ouverts}
+
+Le Théorème~\ref{thm:strict} résolvant l'inégalité stricte $c(p,q) < \frac{6}{7}$ pour tout $(p,q) \in \mathcal{P}$, trois problèmes ouverts précis subsistent :
+\begin{enumerate}
+\item[(i)] Démontrer ou réfuter $c(1,2) = \frac{5}{6}$ (en comblant l'intervalle résiduel $[5/6,\, 443/518]$ pour le Cavalier). À titre d'observation heuristique, le plus court vecteur non nul du réseau noyau $\Lambda_{1,2}$ a une norme $L_1$ égale à $6$.
+\item[(ii)] Obtenir une borne supérieure \emph{effective et constructive} $c(p,q) \le \frac{6}{7} - \varepsilon(p,q)$ pour tout $(p,q) \in \mathcal{P}$ (le Théorème~\ref{thm:strict} étant non constructif).
+\item[(iii)] Améliorer le terme de perte de couture dans la borne inférieure du Théorème~\ref{thm:z4box} de $O\bigl(\frac{q}{p^2+q^2}\bigr)$ à $O\bigl(\frac{1}{p^2+q^2}\bigr)$.
+\end{enumerate}
+
+\section*{Disponibilité du code, vérification formelle et transparence méthodologique}
+L'ensemble du code source, des certificats CNF/DRAT et des scripts de vérification est publiquement disponible dans le dépôt :
+\begin{center}
+\url{https://github.com/fredderf88/leaper-escape-densities}
+\end{center}
+L'exécution de la commande \texttt{python verify\_\allowbreak all\_\allowbreak 4\_\allowbreak theorems.py} revérifie de manière déterministe le Théorème~1 (\texttt{omega74.cnf}, \texttt{omega74.drat}, les $74$ témoins sur sous-patchs et les contrôles secondaires par solveurs), le Théorème~2 ($40$ sauteurs primitifs), le Théorème~3 ($t = 1,\dots,30$ et Zèbre $16/19$), le Théorème~4 (décomptes exacts sur périodes $7L^2 \times 7L^2$ et contrôles BFS $120 \times 120$) ainsi que le Théorème~5 ($427\,200$ vérifications cyclotomiques exactes de non-annulation sur $\mathbb{Z}/7\mathbb{Z}$ et $\mathbb{Z}/49\mathbb{Z}$ pour les $178$ couples de $\mathcal{P}$ tels que $q < 30$), et exporte \texttt{papers/\allowbreak verified\_\allowbreak metrics.json}. Les constructions et démonstrations des Sections~2 à~7 ont été élaborées avec une assistance substantielle d'outils d'intelligence artificielle générative (Google Gemini, OpenAI ChatGPT, Anthropic Claude), utilisés à la fois pour proposer des arguments et pour les auditer de façon contradictoire ; toutes les affirmations calculatoires ont été revérifiées par les scripts déterministes ci-dessus, et l'auteur assume la responsabilité du contenu.
+
+\begin{thebibliography}{4}
+\bibitem{FGL2018}
+T.~Fenstermacher, S.~Ganguly, and R.~Laskar, \emph{Perfect domination in knights graphs}, arXiv preprint \texttt{arXiv:1805.03335} (2018).
+
+\bibitem{Knuth1994}
+D.~E.~Knuth, \emph{Leaper graphs}, The Mathematical Gazette \textbf{78} (1994), 274--297.
+
+\bibitem{Newman1977}
+D.~J.~Newman, \emph{Tesselation of integers}, Journal of Number Theory \textbf{9} (1977), 107--111.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org}, sequences \href{https://oeis.org/A337722}{\texttt{A337722}}, \href{https://oeis.org/A375762}{\texttt{A375762}}, and \href{https://oeis.org/A382047}{\texttt{A382047}}.
+\end{thebibliography}
+
+\end{document}

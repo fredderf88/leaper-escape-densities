@@ -1,0 +1,1279 @@
+{
+  "generated_at_utc": "2026-12-02T15:01:58Z",
+  "total_elapsed_s": 45.621,
+  "highs_backend": "scipy.optimize.milp",
+  "theorem_1": {
+    "omega_74_size": 74,
+    "omega_74_cells": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        6
+      ]
+    ],
+    "pruned_from_omega_81": [
+      [
+        0,
+        5
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        10,
+        5
+      ]
+    ],
+    "cpsat_cert": {
+      "solver": "OR-Tools CP-SAT",
+      "status": "INFEASIBLE",
+      "is_infeasible": true,
+      "elapsed_s": 0.6244
+    },
+    "highs_cert": {
+      "solver": "HiGHS MILP (scipy.optimize.milp)",
+      "status": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "is_infeasible": true,
+      "elapsed_s": 42.22
+    },
+    "upper_bound": {
+      "str": "443/518",
+      "num": 443,
+      "den": 518,
+      "approx": 0.8552123552
+    },
+    "lower_bound_5_6": {
+      "str": "5/6",
+      "num": 5,
+      "den": 6,
+      "approx": 0.8333333333
+    },
+    "foliation_5_6_120x120_bfs": {
+      "board_size": 120,
+      "total_squares": 14400,
+      "empty_count": 2400,
+      "empty_escaping": 2400,
+      "knights_count": 12000,
+      "knights_escaped": 12000,
+      "all_escaped_100pct": true,
+      "density": {
+        "str": "5/6",
+        "num": 5,
+        "den": 6,
+        "approx": 0.8333333333
+      }
+    },
+    "hnf_scan": {
+      "n_min": 6,
+      "n_max": 72,
+      "unique_lattices": 1277,
+      "n_max_certified": 39,
+      "timeouts_count": 109,
+      "counterexamples_found": 0,
+      "disagreements": 0
+    }
+  },
+  "theorem_2": {
+    "quadratic_residues_mod_7": [
+      1,
+      2,
+      4
+    ],
+    "distinct_sums_mod_7": [
+      {
+        "x": 1,
+        "y": 2,
+        "sum_mod_7": 3
+      },
+      {
+        "x": 1,
+        "y": 4,
+        "sum_mod_7": 5
+      },
+      {
+        "x": 2,
+        "y": 4,
+        "sum_mod_7": 6
+      }
+    ],
+    "primitive_leapers_tested": 40,
+    "all_gcd_1_and_incomplete_mod_7": true,
+    "sample_rows": [
+      {
+        "p": 1,
+        "q": 2,
+        "a": 3,
+        "b": 4,
+        "c": 5,
+        "A_mod7": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "p": 2,
+        "q": 3,
+        "a": 5,
+        "b": 12,
+        "c": 13,
+        "A_mod7": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "p": 1,
+        "q": 4,
+        "a": 15,
+        "b": 8,
+        "c": 17,
+        "A_mod7": [
+          0,
+          1,
+          3,
+          4,
+          6
+        ]
+      },
+      {
+        "p": 3,
+        "q": 4,
+        "a": 7,
+        "b": 24,
+        "c": 25,
+        "A_mod7": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "p": 2,
+        "q": 5,
+        "a": 21,
+        "b": 20,
+        "c": 29,
+        "A_mod7": [
+          0,
+          1,
+          6
+        ]
+      },
+      {
+        "p": 4,
+        "q": 5,
+        "a": 9,
+        "b": 40,
+        "c": 41,
+        "A_mod7": [
+          0,
+          1,
+          2,
+          5,
+          6
+        ]
+      },
+      {
+        "p": 1,
+        "q": 6,
+        "a": 35,
+        "b": 12,
+        "c": 37,
+        "A_mod7": [
+          0,
+          2,
+          5
+        ]
+      },
+      {
+        "p": 5,
+        "q": 6,
+        "a": 11,
+        "b": 60,
+        "c": 61,
+        "A_mod7": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "p": 2,
+        "q": 7,
+        "a": 45,
+        "b": 28,
+        "c": 53,
+        "A_mod7": [
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "p": 4,
+        "q": 7,
+        "a": 33,
+        "b": 56,
+        "c": 65,
+        "A_mod7": [
+          0,
+          2,
+          5
+        ]
+      }
+    ]
+  },
+  "theorem_3": {
+    "zebra_16_19": {
+      "m": 19,
+      "D": [
+        0,
+        4,
+        8
+      ],
+      "A_mod19": [
+        0,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14
+      ],
+      "density": {
+        "str": "16/19",
+        "num": 16,
+        "den": 19,
+        "approx": 0.8421052632
+      },
+      "bfs_120x120": {
+        "board_size": 120,
+        "total_squares": 14400,
+        "empty_count": 2273,
+        "empty_escaping": 2273,
+        "knights_count": 12127,
+        "knights_escaped": 12127,
+        "all_escaped_100pct": true,
+        "density": {
+          "str": "12127/14400",
+          "num": 12127,
+          "den": 14400,
+          "approx": 0.8421527778
+        }
+      }
+    },
+    "family_7t_rows": [
+      {
+        "t": 1,
+        "p": 7,
+        "q": 8,
+        "m": 129,
+        "len_D": 23,
+        "density": {
+          "str": "106/129",
+          "num": 106,
+          "den": 129,
+          "approx": 0.8217054264
+        }
+      },
+      {
+        "t": 2,
+        "p": 14,
+        "q": 15,
+        "m": 451,
+        "len_D": 73,
+        "density": {
+          "str": "378/451",
+          "num": 378,
+          "den": 451,
+          "approx": 0.8381374723
+        }
+      },
+      {
+        "t": 3,
+        "p": 21,
+        "q": 22,
+        "m": 969,
+        "len_D": 151,
+        "density": {
+          "str": "818/969",
+          "num": 818,
+          "den": 969,
+          "approx": 0.8441692466
+        }
+      },
+      {
+        "t": 4,
+        "p": 28,
+        "q": 29,
+        "m": 1683,
+        "len_D": 257,
+        "density": {
+          "str": "1426/1683",
+          "num": 1426,
+          "den": 1683,
+          "approx": 0.8472964944
+        }
+      },
+      {
+        "t": 5,
+        "p": 35,
+        "q": 36,
+        "m": 2593,
+        "len_D": 391,
+        "density": {
+          "str": "2202/2593",
+          "num": 2202,
+          "den": 2593,
+          "approx": 0.8492094099
+        }
+      },
+      {
+        "t": 6,
+        "p": 42,
+        "q": 43,
+        "m": 3699,
+        "len_D": 553,
+        "density": {
+          "str": "3146/3699",
+          "num": 3146,
+          "den": 3699,
+          "approx": 0.8505001352
+        }
+      },
+      {
+        "t": 7,
+        "p": 49,
+        "q": 50,
+        "m": 5001,
+        "len_D": 743,
+        "density": {
+          "str": "4258/5001",
+          "num": 4258,
+          "den": 5001,
+          "approx": 0.8514297141
+        }
+      },
+      {
+        "t": 8,
+        "p": 56,
+        "q": 57,
+        "m": 6499,
+        "len_D": 961,
+        "density": {
+          "str": "5538/6499",
+          "num": 5538,
+          "den": 6499,
+          "approx": 0.8521310971
+        }
+      },
+      {
+        "t": 9,
+        "p": 63,
+        "q": 64,
+        "m": 8193,
+        "len_D": 1207,
+        "density": {
+          "str": "6986/8193",
+          "num": 6986,
+          "den": 8193,
+          "approx": 0.8526791163
+        }
+      },
+      {
+        "t": 10,
+        "p": 70,
+        "q": 71,
+        "m": 10083,
+        "len_D": 1481,
+        "density": {
+          "str": "8602/10083",
+          "num": 8602,
+          "den": 10083,
+          "approx": 0.8531191114
+        }
+      },
+      {
+        "t": 11,
+        "p": 77,
+        "q": 78,
+        "m": 12169,
+        "len_D": 1783,
+        "density": {
+          "str": "10386/12169",
+          "num": 10386,
+          "den": 12169,
+          "approx": 0.8534801545
+        }
+      },
+      {
+        "t": 12,
+        "p": 84,
+        "q": 85,
+        "m": 14451,
+        "len_D": 2113,
+        "density": {
+          "str": "12338/14451",
+          "num": 12338,
+          "den": 14451,
+          "approx": 0.8537817452
+        }
+      },
+      {
+        "t": 13,
+        "p": 91,
+        "q": 92,
+        "m": 16929,
+        "len_D": 2471,
+        "density": {
+          "str": "14458/16929",
+          "num": 14458,
+          "den": 16929,
+          "approx": 0.8540374505
+        }
+      },
+      {
+        "t": 14,
+        "p": 98,
+        "q": 99,
+        "m": 19603,
+        "len_D": 2857,
+        "density": {
+          "str": "16746/19603",
+          "num": 16746,
+          "den": 19603,
+          "approx": 0.8542570015
+        }
+      },
+      {
+        "t": 15,
+        "p": 105,
+        "q": 106,
+        "m": 22473,
+        "len_D": 3271,
+        "density": {
+          "str": "19202/22473",
+          "num": 19202,
+          "den": 22473,
+          "approx": 0.8544475593
+        }
+      },
+      {
+        "t": 16,
+        "p": 112,
+        "q": 113,
+        "m": 25539,
+        "len_D": 3713,
+        "density": {
+          "str": "21826/25539",
+          "num": 21826,
+          "den": 25539,
+          "approx": 0.8546145111
+        }
+      },
+      {
+        "t": 17,
+        "p": 119,
+        "q": 120,
+        "m": 28801,
+        "len_D": 4183,
+        "density": {
+          "str": "24618/28801",
+          "num": 24618,
+          "den": 28801,
+          "approx": 0.8547619874
+        }
+      },
+      {
+        "t": 18,
+        "p": 126,
+        "q": 127,
+        "m": 32259,
+        "len_D": 4681,
+        "density": {
+          "str": "27578/32259",
+          "num": 27578,
+          "den": 32259,
+          "approx": 0.8548932081
+        }
+      },
+      {
+        "t": 19,
+        "p": 133,
+        "q": 134,
+        "m": 35913,
+        "len_D": 5207,
+        "density": {
+          "str": "30706/35913",
+          "num": 30706,
+          "den": 35913,
+          "approx": 0.8550107204
+        }
+      },
+      {
+        "t": 20,
+        "p": 140,
+        "q": 141,
+        "m": 39763,
+        "len_D": 5761,
+        "density": {
+          "str": "34002/39763",
+          "num": 34002,
+          "den": 39763,
+          "approx": 0.8551165657
+        }
+      },
+      {
+        "t": 21,
+        "p": 147,
+        "q": 148,
+        "m": 43809,
+        "len_D": 6343,
+        "density": {
+          "str": "37466/43809",
+          "num": 37466,
+          "den": 43809,
+          "approx": 0.8552123993
+        }
+      },
+      {
+        "t": 22,
+        "p": 154,
+        "q": 155,
+        "m": 48051,
+        "len_D": 6953,
+        "density": {
+          "str": "41098/48051",
+          "num": 41098,
+          "den": 48051,
+          "approx": 0.8552995775
+        }
+      },
+      {
+        "t": 23,
+        "p": 161,
+        "q": 162,
+        "m": 52489,
+        "len_D": 7591,
+        "density": {
+          "str": "44898/52489",
+          "num": 44898,
+          "den": 52489,
+          "approx": 0.8553792223
+        }
+      },
+      {
+        "t": 24,
+        "p": 168,
+        "q": 169,
+        "m": 57123,
+        "len_D": 8257,
+        "density": {
+          "str": "48866/57123",
+          "num": 48866,
+          "den": 57123,
+          "approx": 0.8554522697
+        }
+      },
+      {
+        "t": 25,
+        "p": 175,
+        "q": 176,
+        "m": 61953,
+        "len_D": 8951,
+        "density": {
+          "str": "53002/61953",
+          "num": 53002,
+          "den": 61953,
+          "approx": 0.8555195067
+        }
+      },
+      {
+        "t": 26,
+        "p": 182,
+        "q": 183,
+        "m": 66979,
+        "len_D": 9673,
+        "density": {
+          "str": "57306/66979",
+          "num": 57306,
+          "den": 66979,
+          "approx": 0.8555816002
+        }
+      },
+      {
+        "t": 27,
+        "p": 189,
+        "q": 190,
+        "m": 72201,
+        "len_D": 10423,
+        "density": {
+          "str": "61778/72201",
+          "num": 61778,
+          "den": 72201,
+          "approx": 0.8556391186
+        }
+      },
+      {
+        "t": 28,
+        "p": 196,
+        "q": 197,
+        "m": 77619,
+        "len_D": 11201,
+        "density": {
+          "str": "66418/77619",
+          "num": 66418,
+          "den": 77619,
+          "approx": 0.8556925495
+        }
+      },
+      {
+        "t": 29,
+        "p": 203,
+        "q": 204,
+        "m": 83233,
+        "len_D": 12007,
+        "density": {
+          "str": "71226/83233",
+          "num": 71226,
+          "den": 83233,
+          "approx": 0.8557423137
+        }
+      },
+      {
+        "t": 30,
+        "p": 210,
+        "q": 211,
+        "m": 89043,
+        "len_D": 12841,
+        "density": {
+          "str": "76202/89043",
+          "num": 76202,
+          "den": 89043,
+          "approx": 0.8557887762
+        }
+      }
+    ],
+    "separation_t21": {
+      "t": 21,
+      "p": 147,
+      "q": 148,
+      "m": 43809,
+      "len_D": 6343,
+      "density": {
+        "str": "37466/43809",
+        "num": 37466,
+        "den": 43809,
+        "approx": 0.8552123993
+      },
+      "margin_over_knight_ub": {
+        "str": "1/22693062",
+        "num": 1,
+        "den": 22693062,
+        "approx": 4.41e-08
+      }
+    },
+    "t20_density": {
+      "str": "34002/39763",
+      "num": 34002,
+      "den": 39763,
+      "approx": 0.8551165657
+    }
+  },
+  "theorem_4": {
+    "exact_period_checks": [
+      {
+        "p": 1,
+        "q": 2,
+        "L2": 10,
+        "period_P": 70,
+        "period_area": 4900,
+        "knights_exact": 1512,
+        "density": {
+          "str": "54/175",
+          "num": 54,
+          "den": 175,
+          "approx": 0.3085714286
+        },
+        "matches_formula_to_single_square": true
+      },
+      {
+        "p": 2,
+        "q": 3,
+        "L2": 26,
+        "period_P": 182,
+        "period_area": 33124,
+        "knights_exact": 16800,
+        "density": {
+          "str": "600/1183",
+          "num": 600,
+          "den": 1183,
+          "approx": 0.5071851226
+        },
+        "matches_formula_to_single_square": true
+      },
+      {
+        "p": 1,
+        "q": 4,
+        "L2": 34,
+        "period_P": 238,
+        "period_area": 56644,
+        "knights_exact": 28392,
+        "density": {
+          "str": "1014/2023",
+          "num": 1014,
+          "den": 2023,
+          "approx": 0.5012357884
+        },
+        "matches_formula_to_single_square": true
+      },
+      {
+        "p": 3,
+        "q": 4,
+        "L2": 50,
+        "period_P": 350,
+        "period_area": 122500,
+        "knights_exact": 74088,
+        "density": {
+          "str": "378/625",
+          "num": 378,
+          "den": 625,
+          "approx": 0.6048
+        },
+        "matches_formula_to_single_square": true
+      }
+    ],
+    "bfs_120x120_checks": [
+      {
+        "p": 1,
+        "q": 2,
+        "L2": 10,
+        "bfs_120x120": {
+          "board_size": 120,
+          "total_squares": 14400,
+          "empty_count": 9954,
+          "empty_escaping": 9954,
+          "knights_count": 4446,
+          "knights_escaped": 4446,
+          "all_escaped_100pct": true,
+          "density": {
+            "str": "247/800",
+            "num": 247,
+            "den": 800,
+            "approx": 0.30875
+          }
+        },
+        "asymptotic_density": {
+          "str": "54/175",
+          "num": 54,
+          "den": 175,
+          "approx": 0.3085714286
+        }
+      },
+      {
+        "p": 2,
+        "q": 3,
+        "L2": 26,
+        "bfs_120x120": {
+          "board_size": 120,
+          "total_squares": 14400,
+          "empty_count": 7109,
+          "empty_escaping": 7109,
+          "knights_count": 7291,
+          "knights_escaped": 7291,
+          "all_escaped_100pct": true,
+          "density": {
+            "str": "7291/14400",
+            "num": 7291,
+            "den": 14400,
+            "approx": 0.5063194444
+          }
+        },
+        "asymptotic_density": {
+          "str": "600/1183",
+          "num": 600,
+          "den": 1183,
+          "approx": 0.5071851226
+        }
+      },
+      {
+        "p": 3,
+        "q": 8,
+        "L2": 146,
+        "bfs_120x120": {
+          "board_size": 120,
+          "total_squares": 14400,
+          "empty_count": 4714,
+          "empty_escaping": 4714,
+          "knights_count": 9686,
+          "knights_escaped": 9686,
+          "all_escaped_100pct": true,
+          "density": {
+            "str": "4843/7200",
+            "num": 4843,
+            "den": 7200,
+            "approx": 0.6726388889
+          }
+        },
+        "asymptotic_density": {
+          "str": "25350/37303",
+          "num": 25350,
+          "den": 37303,
+          "approx": 0.6795700078
+        }
+      },
+      {
+        "p": 5,
+        "q": 12,
+        "L2": 338,
+        "bfs_120x120": {
+          "board_size": 120,
+          "total_squares": 14400,
+          "empty_count": 3799,
+          "empty_escaping": 3799,
+          "knights_count": 10601,
+          "knights_escaped": 10601,
+          "all_escaped_100pct": true,
+          "density": {
+            "str": "10601/14400",
+            "num": 10601,
+            "den": 14400,
+            "approx": 0.7361805556
+          }
+        },
+        "asymptotic_density": {
+          "str": "147894/199927",
+          "num": 147894,
+          "den": 199927,
+          "approx": 0.7397400051
+        }
+      },
+      {
+        "p": 8,
+        "q": 15,
+        "L2": 578,
+        "bfs_120x120": {
+          "board_size": 120,
+          "total_squares": 14400,
+          "empty_count": 3319,
+          "empty_escaping": 3319,
+          "knights_count": 11081,
+          "knights_escaped": 11081,
+          "all_escaped_100pct": true,
+          "density": {
+            "str": "11081/14400",
+            "num": 11081,
+            "den": 14400,
+            "approx": 0.7695138889
+          }
+        },
+        "asymptotic_density": {
+          "str": "450456/584647",
+          "num": 450456,
+          "den": 584647,
+          "approx": 0.7704751756
+        }
+      }
+    ]
+  },
+  "theorem_5_cyclotomic": {
+    "q_max_exclusive": 30,
+    "primitive_leapers_tested": 178,
+    "mod7_surjective_homs_per_leaper": 48,
+    "mod49_surjective_homs_per_leaper": 2352,
+    "total_exact_checks": 427200,
+    "all_nonzero_exact": true
+  },
+  "followup_probes": {
+    "z4_probe": {
+      "turn_90_infeasible_r": 2,
+      "branching_infeasible_r": 2,
+      "skew_lines_b2_infeasible_r": 3,
+      "leaves_in_b3_of_1c_r4": 7,
+      "cylinders": [
+        {
+          "L": 4,
+          "R_perp": 3,
+          "n_W": 567,
+          "status": "OPTIMAL"
+        },
+        {
+          "L": 6,
+          "R_perp": 3,
+          "n_W": 819,
+          "status": "OPTIMAL"
+        },
+        {
+          "L": 8,
+          "R_perp": 3,
+          "n_W": 1071,
+          "status": "OPTIMAL"
+        },
+        {
+          "L": 6,
+          "R_perp": 4,
+          "n_W": 1677,
+          "status": "OPTIMAL"
+        }
+      ],
+      "boxes_e1_e2": [
+        {
+          "half_side": 2,
+          "n_W": 625,
+          "status": "OPTIMAL",
+          "min_l1": 6
+        },
+        {
+          "half_side": 3,
+          "n_W": 2401,
+          "status": "OPTIMAL",
+          "min_l1": 3
+        }
+      ]
+    },
+    "lp_discharging_followup": {
+      "W_8_best_ub": {
+        "str": "6/7",
+        "num": 6,
+        "den": 7,
+        "approx": 0.8571428571428571
+      },
+      "W_8_iters": 12,
+      "Omega_6_best_ub": {
+        "str": "485/567",
+        "num": 485,
+        "den": 567,
+        "approx": 0.855379188712522
+      },
+      "Omega_6_iters": 20
+    }
+  },
+  "omega74_drat_certificate": {
+    "omega74_cnf_bytes": 3682200,
+    "omega74_cnf_sha256": "2e9cb8afcc5d0729725d21f3b41bbaee1776246061bcc508b22442fc13b0ed6f",
+    "omega74_drat_bytes": 135398,
+    "omega74_drat_mb": 0.1291,
+    "omega74_drat_sha256": "0f24df1dac13148f2d9640afe89b96c3cf91481846a973ec0dbb4eb7d5d2cd49",
+    "drat_trim_c_sha256": "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee",
+    "rup_lemmas_verified": 2170,
+    "rup_check_elapsed_s": 1.718,
+    "subpatches_73cell_sat": 74,
+    "subpatches_73cell_unsat": 0
+  }
+}
